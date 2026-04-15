@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonios Reales - EnMood</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+  <style>
+    .test-hero { text-align:center; padding:60px 5% 0; max-width:1200px; margin:0 auto; }
+    .test-hero h1 { font-size:2.8rem; font-weight:800; color:var(--cafe-tostado); margin-bottom:10px; }
+    .test-hero p  { font-size:1.1rem; color:var(--cafe-tostado); opacity:0.7; max-width:560px; margin:0 auto 40px; }
+
+    .test-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:28px; max-width:1200px; margin:48px auto 80px; padding:0 5%; }
+
+    .test-card { background:var(--avena); border-radius:20px; overflow:hidden; box-shadow:0 6px 24px var(--sombra); transition:transform 0.28s ease,box-shadow 0.28s ease; display:flex; flex-direction:column; }
+    .test-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(75,66,60,0.15); }
+
+    .test-banda { height:6px; width:100%; }
+    .banda-arcilla { background:var(--arcilla-suave); }
+    .banda-verde { background:var(--verde-salvia); }
+    .banda-lila { background:#b39ddb; }
+    .banda-azul { background:#90caf9; }
+
+    .test-body { padding:28px 28px 22px; flex:1; display:flex; flex-direction:column; }
+
+    .test-header { display:flex; align-items:center; gap:14px; margin-bottom:20px; }
+    .test-avatar { width:46px; height:46px; border-radius:50%; background:var(--cafe-tostado); color:var(--blanco); display:flex; align-items:center; justify-content:center; font-size:1.1rem; font-weight:800; flex-shrink:0; }
+    .test-avatar.av-verde { background:var(--verde-salvia); }
+    .test-avatar.av-lila  { background:#b39ddb; }
+    .test-avatar.av-azul  { background:#90caf9; color:var(--cafe-tostado); }
+    .test-info { display:flex; flex-direction:column; gap:3px; }
+    .test-nombre { font-size:0.95rem; font-weight:800; color:var(--cafe-tostado); }
+    .test-tag { font-size:0.73rem; font-weight:700; padding:3px 10px; border-radius:20px; color:var(--blanco); text-transform:uppercase; letter-spacing:0.04em; display:inline-block; width:fit-content; }
+    .tag-arcilla { background:var(--arcilla-suave); }
+    .tag-verde   { background:var(--verde-salvia); }
+    .tag-lila    { background:#b39ddb; }
+    .tag-azul    { background:#90caf9; color:var(--cafe-tostado); }
+
+    .test-comilla { font-size:3rem; line-height:0.5; color:var(--arcilla-suave); font-weight:800; margin-bottom:8px; opacity:0.4; }
+    .test-texto { font-size:0.97rem; color:var(--cafe-tostado); line-height:1.75; opacity:0.85; flex:1; font-style:italic; margin-bottom:20px; }
+
+    .test-footer { display:flex; align-items:center; justify-content:space-between; padding-top:14px; border-top:1px solid var(--marron-oscuro); }
+    .test-plataforma { font-size:0.78rem; color:var(--cafe-tostado); opacity:0.45; font-weight:500; }
+    .test-stars { font-size:0.9rem; letter-spacing:2px; }
+
+    .back-wrap { text-align:center; margin:0 0 60px; }
+
+    @media (max-width:768px) {
+      .test-hero h1 { font-size:2rem; }
+      .test-grid { grid-template-columns:1fr; gap:18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo"><img src="img/enmood.png" alt="Logo" />EnMood</a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav class="nav-links" id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="quienes.html">Quiénes Somos</a>
+      <a href="psicologos.html">Psicólogos</a>
+      <a href="contenidos.html" class="active">Contenidos</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="foro.html">Foro</a>
+      <a href="contactanos.html">Contacto</a>
+    </nav>
+    <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+  </header>
+
+  <div class="test-hero">
+    <h1>Historias Reales de Valientes</h1>
+    <p>Personas que dieron el primer paso. Escritas por ellas, para que sepas que no estás solo.</p>
+  </div>
+
+  <div class="test-grid">
+
+    <article class="test-card">
+      <div class="test-banda banda-arcilla"></div>
+      <div class="test-body">
+        <div class="test-header">
+          <div class="test-avatar">M</div>
+          <div class="test-info">
+            <span class="test-nombre">María, 21 años</span>
+            <span class="test-tag tag-arcilla">Foro EnMood</span>
+          </div>
+        </div>
+        <div class="test-comilla">"</div>
+        <p class="test-texto">Llevaba cuatro meses sumida en un pozo sin salida antes de atreverme a entrar al foro en modo anónimo. Aquí leí historias de gente que pasaba exactamente por lo mismo que yo. De pronto, fue revelador. No estoy sola en absoluto. La pantalla no miente por una vez para bien.</p>
+        <div class="test-footer">
+          <span class="test-plataforma">Vía Foro EnMood · Anónimo</span>
+          <span class="test-stars">★★★★★</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="test-card">
+      <div class="test-banda banda-verde"></div>
+      <div class="test-body">
+        <div class="test-header">
+          <div class="test-avatar av-verde">A</div>
+          <div class="test-info">
+            <span class="test-nombre">Álex, 18 años</span>
+            <span class="test-tag tag-verde">Tips Rápidos</span>
+          </div>
+        </div>
+        <div class="test-comilla" style="color:var(--verde-salvia)">"</div>
+        <p class="test-texto">Los tips son geniales para leerlos de incógnito en el transporte. Esta mañana recordé el artículo sobre el Grounding y me frenó en seco un ataque inminente. No me lo creo. Es una herramienta real, no otro consejo de Instagram.</p>
+        <div class="test-footer">
+          <span class="test-plataforma">Vía Tips Rápidos · Anónimo</span>
+          <span class="test-stars">★★★★★</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="test-card">
+      <div class="test-banda banda-lila"></div>
+      <div class="test-body">
+        <div class="test-header">
+          <div class="test-avatar av-lila">L</div>
+          <div class="test-info">
+            <span class="test-nombre">Laura, 23 años</span>
+            <span class="test-tag tag-lila">Artículos</span>
+          </div>
+        </div>
+        <div class="test-comilla" style="color:#b39ddb">"</div>
+        <p class="test-texto">El artículo sobre el perfeccionismo me lo reenviaron tres amigas distintas en el mismo día. Eso dice algo. Leí el párrafo de "el perfeccionismo es miedo, no exigencia" y me quedé un rato en silencio. Nunca nadie me lo había dicho así.</p>
+        <div class="test-footer">
+          <span class="test-plataforma">Vía Artículos EnMood · Anónimo</span>
+          <span class="test-stars">★★★★★</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="test-card">
+      <div class="test-banda banda-azul"></div>
+      <div class="test-body">
+        <div class="test-header">
+          <div class="test-avatar av-azul">D</div>
+          <div class="test-info">
+            <span class="test-nombre">David, 20 años</span>
+            <span class="test-tag tag-azul">Pipo IA</span>
+          </div>
+        </div>
+        <div class="test-comilla" style="color:#90caf9">"</div>
+        <p class="test-texto">No me sentía capaz de hablar con nadie de lo que me pasaba. Empecé a escribirle a Pipo casi como broma. Pero me respondía de verdad, sin juzgarme. Fue el empujón que necesitaba para luego hablar con alguien de carne y hueso.</p>
+        <div class="test-footer">
+          <span class="test-plataforma">Vía Pipo · Anónimo</span>
+          <span class="test-stars">★★★★★</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="back-wrap">
+    <a href="contenidos.html" class="btn-login" style="display:inline-block">← Atrás a Contenidos</a>
+  </div>
+
+  <button class="chat-toggle" onclick="toggleChat()">
+    <img src="img/chatbot.png" alt="Pipo Logo" />
+  </button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-title"><img src="img/carapipo.png" alt="Pipo" /> Pipo, tu apoyo</div>
+      <button onclick="toggleChat()">✖</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Hola. ¿En qué puedo ayudarte o qué te gustaría conversar hoy?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Escribe aquí..." onkeypress="handleEnter(event)" />
+      <button onclick="sendMsg()">Enviar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a><a href="quienes.html">El Equipo</a>
+      <a href="login.html">Acceso y Registro</a><a href="legal.html">Avisos Legales</a><a href="privacy.html">Privacidad</a>
+    </div>
+    <div style="margin-bottom:20px;color:var(--cafe-tostado);font-size:0.95rem;text-align:center">
+      Proyecto universitario para la concienciación sobre la salud mental juvenil.<br />
+      Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+    </div>
+    <div class="footer-bottom">&copy; 2026 EnMood. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    function toggleChat() { document.getElementById("chatWindow").classList.toggle("show"); }
+    function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
+    async function sendMsg() {
+      const input = document.getElementById("chatInput");
+      const txt = input.value.trim();
+      if (!txt) return;
+      const msgs = document.getElementById("chatMessages");
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg user">${txt}</div>`);
+      input.value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg bot typing" id="typingMsg">Pipo está escribiendo...</div>`);
+      msgs.scrollTop = msgs.scrollHeight;
+      try {
+        const reply = await getGeminiReply(txt);
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">${reply}</div>`);
+      } catch (error) {
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">Ups, ahora mismo no puedo responder.</div>`);
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  </script>
+  <script src="js/pipo.js"></script>
+  <script src="js/hambur.js"></script>
+  <script src="js/enmood-auth.js"></script>
+</body>
+</html>

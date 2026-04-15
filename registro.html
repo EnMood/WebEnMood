@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registrar Cuenta - EnMood</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+
+    <style>
+      .register-wrap {
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+      }
+
+      .register-card {
+        width: 100%;
+        max-width: 520px;
+        background: var(--avena);
+        border: 1px solid var(--marron-oscuro);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 12px 30px var(--sombra);
+      }
+
+      .register-title {
+        margin: 0 0 12px;
+        color: var(--cafe-tostado);
+        font-size: 2rem;
+      }
+
+      .register-text {
+        margin: 0 0 24px;
+        color: var(--cafe-tostado);
+        opacity: 0.85;
+        line-height: 1.6;
+      }
+
+      .register-form {
+        display: grid;
+        gap: 16px;
+      }
+
+      .form-group {
+        display: grid;
+        gap: 6px;
+      }
+
+      .form-group label {
+        font-weight: 700;
+        color: var(--cafe-tostado);
+        font-size: 0.95rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: 14px 16px;
+        border: 1px solid var(--marron-oscuro);
+        border-radius: 12px;
+        background: var(--blanco);
+        color: var(--cafe-tostado);
+        font-size: 1rem;
+        font-family: inherit;
+        outline: none;
+      }
+
+      .form-group input:focus {
+        border-color: var(--verde-salvia);
+        box-shadow: 0 0 0 3px rgba(156, 174, 169, 0.15);
+      }
+
+      .form-message {
+        display: none;
+        margin-bottom: 16px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        font-size: 0.95rem;
+      }
+      .login-link {
+  color: var(--verde-salvia);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.login-link:hover {
+  color: #9caea9;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+      @media (max-width: 600px) {
+        .register-card {
+          padding: 24px;
+        }
+        .register-title {
+          font-size: 1.7rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo">
+        <img src="img/enmood.png" alt="Logo" /> EnMood
+      </a>
+
+      <button
+        class="nav-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        ☰
+      </button>
+
+      <nav class="nav-links" id="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="quienes.html">Quiénes Somos</a>
+        <a href="psicologos.html">Psicólogos</a>
+        <a href="contenidos.html">Contenidos</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="foro.html">Foro</a>
+        <a href="contactanos.html">Contacto</a>
+      </nav>
+
+      <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+    </header>
+
+    <main class="register-wrap">
+      <section class="register-card">
+        <h1 class="register-title">Crea tu cuenta</h1>
+        <p class="register-text">
+          Únete a nuestra comunidad universitaria para acceder a todos los
+          recursos y al foro.
+        </p>
+
+        <div id="registerMessage" class="form-message"></div>
+
+        <form id="registerForm" class="register-form">
+          <div class="form-group">
+            <label for="registerUser">Nombre de usuario</label>
+            <input type="text" id="registerUser" name="user_name" required />
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Correo electrónico</label>
+            <input type="email" id="registerEmail" name="user_email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="registerPass">Contraseña</label>
+            <input
+              type="password"
+              id="registerPass"
+              name="user_password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary" style="width: 100%">
+            Finalizar Registro
+          </button>
+
+          <p>¿Ya tienes cuenta? <a href="login.html">Inicia Sesión</a></p>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="quienes.html">El Equipo</a>
+        <a href="login.html">Acceso y Registro</a>
+        <a href="legal.html">Avisos Legales</a>
+        <a href="privacy.html">Privacidad</a>
+      </div>
+
+      <div
+        style="
+          margin-bottom: 20px;
+          color: var(--cafe-tostado);
+          font-size: 0.95rem;
+          text-align: center;
+        "
+      >
+        Proyecto universitario para la concienciación sobre la salud mental
+        juvenil.<br />
+        Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 EnMood. Todos los derechos reservados.
+      </div>
+    </footer>
+
+
+    
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="js/register.js"></script>
+    <script src="js/pipo.js"></script>
+    <script src="js/hambur.js"></script>
+    <script src="js/enmood-auth.js"></script>
+  </body>
+</html>

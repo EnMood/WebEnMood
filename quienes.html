@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiénes Somos - EnMood</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="img/enmood.png" alt="Logo" />
+      EnMood
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav class="nav-links" id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="quienes.html" class="active">Quiénes Somos</a>
+      <a href="psicologos.html">Psicólogos</a>
+      <a href="contenidos.html">Contenidos</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="foro.html">Foro</a>
+      <a href="contactanos.html">Contacto</a>
+    </nav>
+    <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+  </header>
+
+  <section class="section">
+    <h1 class="section-title">¿Quiénes Somos?</h1>
+    <div class="card">
+      <p style="font-size:1.2rem; line-height:1.8; max-width:800px; margin:0 auto; color:var(--cafe)">
+        Somos un equipo compuesto por universitarios que ha creado EnMood con la firme vocación de desarrollar la plataforma de salud mental que desearíamos haber tenido, focalizada 100% en la juventud y en nosotros los estudiantes. Entendemos a la perfección tus problemas diarios con los estudios, tus bajones y tus agobios, porque literalmente todos hemos pasado por lo mismo hace nada.<br /><br />
+        Hemos construido este refugio como un entorno estimulante, completamente seguro y repleto de recursos de acceso libre y real para apoyarnos mutuamente, basándonos en nuestras propias vivencias y asesoramiento profesional. Creemos profundamente en una comunicación horizontal y muy cálida. Recuerda: ¡No estás solo en esto!
+      </p>
+    </div>
+  </section>
+
+  <!-- CHATBOT PIPO -->
+  <button class="chat-toggle" onclick="toggleChat()">
+    <img src="img/chatbot.png" alt="Pipo Logo" />
+  </button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-title"><img src="img/carapipo.png" alt="Pipo" /> Pipo, tu apoyo</div>
+      <button onclick="toggleChat()">✖</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Hola. ¿En qué puedo ayudarte o qué te gustaría conversar hoy?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Escribe aquí..." onkeypress="handleEnter(event)" />
+      <button onclick="sendMsg()">Enviar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="quienes.html">El Equipo</a>
+      <a href="login.html">Acceso y Registro</a>
+      <a href="legal.html">Avisos Legales</a>
+      <a href="privacy.html">Privacidad</a>
+    </div>
+    <div style="margin-bottom:20px; color:var(--cafe-tostado); font-size:0.95rem; text-align:center">
+      Proyecto universitario para la concienciación sobre la salud mental juvenil.<br />
+      Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+    </div>
+    <div class="footer-bottom">&copy; 2026 EnMood. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    function toggleChat() { document.getElementById("chatWindow").classList.toggle("show"); }
+    function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
+    async function sendMsg() {
+      const input = document.getElementById("chatInput");
+      const txt = input.value.trim();
+      if (!txt) return;
+      const msgs = document.getElementById("chatMessages");
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg user">${txt}</div>`);
+      input.value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg bot typing" id="typingMsg">Pipo está escribiendo...</div>`);
+      msgs.scrollTop = msgs.scrollHeight;
+      try {
+        const reply = await getGeminiReply(txt);
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">${reply}</div>`);
+      } catch (error) {
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">Ups, ahora mismo no puedo responder.</div>`);
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  </script>
+   <script src="js/pipo.js"></script>
+  <script src="js/enmood-auth.js"></script>
+  <script src="js/hambur.js"></script>
+</body>
+</html>

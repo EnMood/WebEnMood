@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contacto - EnMood</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/estilo.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="img/enmood.png" alt="Logo" />
+      EnMood
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav class="nav-links" id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="quienes.html">Quiénes Somos</a>
+      <a href="psicologos.html">Psicólogos</a>
+      <a href="contenidos.html">Contenidos</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="foro.html">Foro</a>
+      <a href="contactanos.html" class="active">Contacto</a>
+    </nav>
+    <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+  </header>
+
+  <main class="section">
+    <section class="contact-hero">
+      <div class="contact-content">
+        <div class="contact-info card">
+          <h2 class="contact-title">Hablemos</h2>
+          <p class="contact-subtitle">
+            Estamos aquí para escucharte. Cuéntanos tus dudas, ideas o sugerencias para mejorar EnMood.
+          </p>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div class="contact-details">
+              <h3>Email</h3>
+              <p>enmood7@gmail.com</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fa-brands fa-instagram"></i></div>
+            <div class="contact-details">
+              <h3>Instagram</h3>
+              <p>@enmood_</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="contact-details">
+              <h3>Ubicación</h3>
+              <p>Sevilla, España</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-container card">
+          <div class="form-header">
+            <div class="form-icon"><i class="fas fa-pen-to-square"></i></div>
+            <h2>Envíanos un mensaje</h2>
+            <p>Te responderemos lo antes posible</p>
+          </div>
+
+          <div id="formMessage" class="form-message"></div>
+
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Nombre completo</label>
+                <input type="text" id="name" name="from_name" placeholder="Tu nombre" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="from_email" placeholder="Tu email" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone">Teléfono</label>
+                <input type="tel" id="phone" name="phone" placeholder="Tu teléfono" />
+              </div>
+              <div class="form-group">
+                <label for="subject">Asunto</label>
+                <select id="subject" name="subject" required>
+                  <option value="">Selecciona un asunto</option>
+                  <option value="consulta">Consulta general</option>
+                  <option value="ideas">Ideas</option>
+                  <option value="soporte">Soporte técnico</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="message">Mensaje</label>
+              <textarea id="message" name="message" rows="6" placeholder="Escribe tu mensaje..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary btn-large full-width">
+              <i class="fas fa-paper-plane"></i> Enviar mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <h2>EnMood</h2>
+      <p>Tu mente, tu refugio.</p>
+    </div>
+    <div class="footer-bottom">
+      <div class="social-links">
+        <i class="fa-brands fa-instagram"></i>
+      </div>
+      <div class="legal-links">
+        <a href="legal.html">Aviso Legal</a>
+        <a href="privacy.html">Política de Privacidad</a>
+        <a href="cookies.html">Política de Cookies</a>
+      </div>
+      <p>&copy; 2026 EnMood. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+   <script src="js/pipo.js"></script>
+  <script src="js/hambur.js"></script>
+  <script src="js/enmood-auth.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>

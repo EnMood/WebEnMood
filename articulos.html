@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Artículos - EnMood</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+    <style>
+      .articulos-hero { text-align:center; padding:60px 5% 0; max-width:1200px; margin:0 auto; }
+      .articulos-hero h1 { font-size:2.8rem; font-weight:800; color:var(--cafe-tostado); margin-bottom:10px; }
+      .articulos-hero p  { font-size:1.1rem; color:var(--cafe-tostado); opacity:0.7; max-width:560px; margin:0 auto 40px; }
+      .filtros-wrap { position:sticky; top:80px; z-index:100; background:var(--beige-arena); padding:14px 5%; border-bottom:1px solid var(--marron-oscuro); box-shadow:0 4px 16px var(--sombra); }
+      .filtros { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; max-width:1200px; margin:0 auto; }
+      .filtro-btn { padding:9px 22px; border-radius:50px; border:2px solid var(--marron-oscuro); background:transparent; color:var(--cafe-tostado); font-family:'Outfit',sans-serif; font-weight:600; font-size:0.88rem; cursor:pointer; transition:all 0.22s; white-space:nowrap; }
+      .filtro-btn:hover { background:var(--marron-oscuro); }
+      .filtro-btn.active { background:var(--cafe-tostado); color:var(--blanco); border-color:var(--cafe-tostado); }
+      .articulos-contador { text-align:center; font-size:0.88rem; color:var(--cafe-tostado); opacity:0.5; margin:24px 0 0; font-weight:500; }
+      .articulos-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:28px; max-width:1200px; margin:40px auto 80px; padding:0 5%; }
+      .articulo-card { background:var(--avena); border-radius:20px; overflow:hidden; box-shadow:0 6px 24px var(--sombra); transition:transform 0.28s ease,box-shadow 0.28s ease; display:flex; flex-direction:column; cursor:pointer; }
+      .articulo-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(75,66,60,0.15); }
+      .articulo-card.oculto { display:none; }
+      .articulo-banda { height:6px; width:100%; }
+      .banda-ansiedad { background:var(--verde-salvia); }
+      .banda-estudios { background:var(--arcilla-suave); }
+      .banda-relaciones { background:#b39ddb; }
+      .banda-bienestar { background:#81c784; }
+      .banda-depresion { background:#90caf9; }
+      .articulo-body { padding:24px 24px 20px; flex:1; display:flex; flex-direction:column; }
+      .articulo-meta { display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; }
+      .articulo-tag { font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:20px; color:var(--blanco); text-transform:uppercase; letter-spacing:0.04em; }
+      .tag-ansiedad { background:var(--verde-salvia); }
+      .tag-estudios { background:var(--arcilla-suave); }
+      .tag-relaciones { background:#b39ddb; }
+      .tag-bienestar { background:#81c784; }
+      .tag-depresion { background:#90caf9; color:var(--cafe-tostado); }
+      .articulo-tiempo { font-size:0.78rem; color:var(--cafe-tostado); opacity:0.5; font-weight:500; }
+      .articulo-titulo { font-size:1.25rem; font-weight:800; color:var(--cafe-tostado); margin-bottom:10px; line-height:1.3; }
+      .articulo-desc { font-size:0.93rem; color:var(--cafe-tostado); opacity:0.75; line-height:1.65; flex:1; margin-bottom:20px; }
+      .articulo-footer { display:flex; align-items:center; justify-content:space-between; padding-top:16px; border-top:1px solid var(--marron-oscuro); }
+      .articulo-autor { font-size:0.8rem; color:var(--cafe-tostado); opacity:0.55; font-weight:500; }
+      .btn-leer { background:var(--cafe-tostado); color:var(--blanco); border:none; padding:8px 18px; border-radius:50px; font-family:'Outfit',sans-serif; font-weight:600; font-size:0.83rem; cursor:pointer; transition:background 0.2s,transform 0.15s; text-decoration:none; display:inline-block; }
+      .btn-leer:hover { background:var(--arcilla-suave); transform:scale(1.04); color:var(--blanco); }
+      .modal-art-overlay { position:fixed; inset:0; background:rgba(75,66,60,0.45); z-index:3000; display:none; align-items:center; justify-content:center; padding:20px; }
+      .modal-art-overlay.show { display:flex; }
+      .modal-art-box { background:var(--avena); border-radius:24px; padding:40px; width:100%; max-width:680px; max-height:85vh; overflow-y:auto; box-shadow:0 24px 64px rgba(75,66,60,0.25); animation:artIn 0.28s ease; position:relative; }
+      @keyframes artIn { from{transform:scale(0.94) translateY(20px);opacity:0} to{transform:scale(1) translateY(0);opacity:1} }
+      .modal-art-cerrar { position:absolute; top:18px; right:20px; background:var(--marron-oscuro); border:none; width:34px; height:34px; border-radius:50%; font-size:1rem; cursor:pointer; color:var(--cafe-tostado); display:flex; align-items:center; justify-content:center; transition:background 0.2s; }
+      .modal-art-cerrar:hover { background:rgba(75,66,60,0.25); }
+      .modal-art-tag { margin-bottom:16px; }
+      .modal-art-titulo { font-size:1.9rem; font-weight:800; color:var(--cafe-tostado); margin-bottom:8px; line-height:1.25; }
+      .modal-art-meta { font-size:0.82rem; color:var(--cafe-tostado); opacity:0.5; margin-bottom:24px; font-weight:500; }
+      .modal-art-cuerpo { font-size:1rem; color:var(--cafe-tostado); line-height:1.8; opacity:0.85; }
+      .modal-art-cuerpo p { margin-bottom:16px; }
+      @media (max-width:768px) { .articulos-hero h1{font-size:2rem} .articulos-grid{grid-template-columns:1fr;gap:18px} .filtros-wrap{top:70px} .modal-art-box{padding:24px 20px} .modal-art-titulo{font-size:1.5rem} }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo"><img src="img/enmood.png" alt="Logo" />EnMood</a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <nav class="nav-links" id="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="quienes.html">Quiénes Somos</a>
+        <a href="psicologos.html">Psicólogos</a>
+        <a href="contenidos.html" class="active">Contenidos</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="foro.html">Foro</a>
+        <a href="contactanos.html">Contacto</a>
+      </nav>
+      <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+    </header>
+
+    <div class="articulos-hero">
+      <h1>Artículos de Interés</h1>
+      <p>Lecturas breves y honestas sobre lo que realmente nos pesa. Sin tecnicismos, sin filtros.</p>
+    </div>
+
+    <div class="filtros-wrap">
+      <div class="filtros">
+        <button class="filtro-btn active" data-cat="todos">✦ Todos</button>
+        <button class="filtro-btn" data-cat="ansiedad">Ansiedad Social</button>
+        <button class="filtro-btn" data-cat="estudios">Estudios</button>
+        <button class="filtro-btn" data-cat="relaciones">Relaciones</button>
+        <button class="filtro-btn" data-cat="bienestar">Bienestar y Hábitos</button>
+        <button class="filtro-btn" data-cat="depresion">Depresión y Tristeza</button>
+      </div>
+    </div>
+
+    <p class="articulos-contador" id="contador">Mostrando 9 artículos</p>
+
+    <div class="articulos-grid">
+      <article class="articulo-card" data-cat="ansiedad" onclick="abrirArticulo(0)">
+        <div class="articulo-banda banda-ansiedad"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-ansiedad">Ansiedad Social</span><span class="articulo-tiempo">⏱ 4 min</span></div>
+          <h2 class="articulo-titulo">Cómo sobrevivir al FOMO</h2>
+          <p class="articulo-desc">Entender tu dependencia de las redes y la sensación de perderte cosas es el primer paso hacia la paz mental real.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+      <article class="articulo-card" data-cat="estudios" onclick="abrirArticulo(1)">
+        <div class="articulo-banda banda-estudios"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-estudios">Estudios</span><span class="articulo-tiempo">⏱ 5 min</span></div>
+          <h2 class="articulo-titulo">La Trampa del Perfeccionismo</h2>
+          <p class="articulo-desc">Exigirte siempre lo máximo termina dañándote. Es hora de detenerse, respirar y aceptar que los errores son parte del proceso.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+      <article class="articulo-card" data-cat="ansiedad" onclick="abrirArticulo(2)">
+        <div class="articulo-banda banda-ansiedad"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-ansiedad">Ansiedad Social</span><span class="articulo-tiempo">⏱ 3 min</span></div>
+          <h2 class="articulo-titulo">Por qué te da vergüenza pedir ayuda</h2>
+          <p class="articulo-desc">La mayoría hemos sentido que pedir ayuda es debilidad. Pero resulta que es exactamente lo contrario.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+      <article class="articulo-card" data-cat="relaciones" onclick="abrirArticulo(3)">
+        <div class="articulo-banda banda-relaciones"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-relaciones">Relaciones</span><span class="articulo-tiempo">⏱ 6 min</span></div>
+          <h2 class="articulo-titulo">Cuando una amistad te agota más de lo que te da</h2>
+          <p class="articulo-desc">No todas las relaciones son para siempre. Identificar vínculos que drenan tu energía es un acto de autocuidado.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+      <article class="articulo-card" data-cat="bienestar" onclick="abrirArticulo(4)">
+        <div class="articulo-banda banda-bienestar"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-bienestar">Bienestar y Hábitos</span><span class="articulo-tiempo">⏱ 4 min</span></div>
+          <h2 class="articulo-titulo">El hábito más pequeño que cambia todo</h2>
+          <p class="articulo-desc">No necesitas una rutina perfecta. Un solo hábito constante, por mínimo que sea, puede cambiar cómo te sientes cada día.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+      <article class="articulo-card" data-cat="depresion" onclick="abrirArticulo(5)">
+        <div class="articulo-banda banda-depresion"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-depresion">Depresión y Tristeza</span><span class="articulo-tiempo">⏱ 5 min</span></div>
+          <h2 class="articulo-titulo">Días grises: cuando no pasa nada malo pero tampoco bien</h2>
+          <p class="articulo-desc">No siempre hay un motivo. A veces simplemente todo parece apagado. Entender esa tristeza difusa es el primer paso.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+      <article class="articulo-card" data-cat="estudios" onclick="abrirArticulo(6)">
+        <div class="articulo-banda banda-estudios"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-estudios">Estudios</span><span class="articulo-tiempo">⏱ 5 min</span></div>
+          <h2 class="articulo-titulo">Procrastinar no es pereza: es miedo</h2>
+          <p class="articulo-desc">Detrás de cada "lo hago luego" suele haber miedo al fracaso. Entender esto lo cambia todo.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+      <article class="articulo-card" data-cat="relaciones" onclick="abrirArticulo(7)">
+        <div class="articulo-banda banda-relaciones"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-relaciones">Relaciones</span><span class="articulo-tiempo">⏱ 4 min</span></div>
+          <h2 class="articulo-titulo">Soledad en un mundo hiperconectado</h2>
+          <p class="articulo-desc">Puedes tener 400 seguidores y sentirte completamente solo. La soledad moderna no tiene que ver con cuánta gente te rodea.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+      <article class="articulo-card" data-cat="bienestar" onclick="abrirArticulo(8)">
+        <div class="articulo-banda banda-bienestar"></div>
+        <div class="articulo-body">
+          <div class="articulo-meta"><span class="articulo-tag tag-bienestar">Bienestar y Hábitos</span><span class="articulo-tiempo">⏱ 3 min</span></div>
+          <h2 class="articulo-titulo">Dormir bien no es un lujo, es una necesidad</h2>
+          <p class="articulo-desc">El sueño es la base de todo lo demás. Si descansas mal, el estudio, las relaciones y el ánimo se resienten.</p>
+          <div class="articulo-footer"><span class="articulo-autor">Equipo EnMood</span><span class="btn-leer">Leer →</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="modal-art-overlay" id="modal-art" onclick="cerrarSiOverlay(event)">
+      <div class="modal-art-box">
+        <button class="modal-art-cerrar" onclick="cerrarArticulo()">✕</button>
+        <div class="modal-art-tag" id="modal-tag"></div>
+        <h2 class="modal-art-titulo" id="modal-titulo"></h2>
+        <p class="modal-art-meta" id="modal-meta"></p>
+        <div class="modal-art-cuerpo" id="modal-cuerpo"></div>
+      </div>
+    </div>
+
+    <button class="chat-toggle" onclick="toggleChat()">
+      <img src="img/chatbot.png" alt="Pipo Logo" />
+    </button>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <div class="chat-header-title"><img src="img/carapipo.png" alt="Pipo" /> Pipo, tu apoyo</div>
+        <button onclick="toggleChat()">✖</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">Hola. ¿En qué puedo ayudarte o qué te gustaría conversar hoy?</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Escribe aquí..." onkeypress="handleEnter(event)" />
+        <button onclick="sendMsg()">Enviar</button>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a><a href="quienes.html">El Equipo</a>
+        <a href="login.html">Acceso y Registro</a><a href="legal.html">Avisos Legales</a><a href="privacy.html">Privacidad</a>
+      </div>
+      <div style="margin-bottom:20px;color:var(--cafe-tostado);font-size:0.95rem;text-align:center">
+        Proyecto universitario para la concienciación sobre la salud mental juvenil.<br />
+        Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+      </div>
+      <div class="footer-bottom">&copy; 2026 EnMood. Todos los derechos reservados.</div>
+    </footer>
+
+    <script>
+      const ARTICULOS = [
+        {cat:'ansiedad',tagClass:'tag-ansiedad',tagNombre:'Ansiedad Social',tiempo:'4 min',titulo:'Cómo sobrevivir al FOMO',cuerpo:'<p>El FOMO (Fear Of Missing Out) es esa sensación angustiante de que todos los demás están viviendo algo mejor que tú en este momento. Las redes sociales lo amplifican hasta hacerlo insoportable.</p><p>Pero hay algo que nadie te cuenta: lo que ves en Instagram o TikTok es una selección cuidadísima de los mejores momentos de alguien. Nunca verás los martes aburridos, las noches de ansiedad o los planes que salieron mal.</p><p>El primer paso es darte cuenta de que estás comparando tu realidad completa con el escaparate editado de otra persona. Eso nunca va a ser una comparación justa.</p><p>Prueba esto: la próxima vez que sientas FOMO, pregúntate si realmente querías estar ahí o solo te molesta no haber sido invitado. La mayoría de las veces descubrirás que preferías quedarte en casa.</p>'},
+        {cat:'estudios',tagClass:'tag-estudios',tagNombre:'Estudios',tiempo:'5 min',titulo:'La Trampa del Perfeccionismo',cuerpo:'<p>El perfeccionismo tiene muy buena prensa. Que seas perfeccionista parece una virtud, algo que poner en el CV. Pero por dentro sabe a otra cosa: a parálisis, a nunca empezar porque nada va a ser suficientemente bueno, a agotamiento constante.</p><p>El perfeccionismo no es querer hacer las cosas bien. Es tener miedo de hacer las cosas mal. Y esa diferencia lo cambia todo.</p><p>Cuando te exiges el 100% en absolutamente todo, tu cerebro entra en modo supervivencia. No puede priorizar porque todo parece urgente e igual de importante.</p><p>La solución no es bajar tus estándares. Es aprender a elegir en qué merece la pena poner tu mejor esfuerzo y en qué está bien con un 70%. No todo merece un 10.</p>'},
+        {cat:'ansiedad',tagClass:'tag-ansiedad',tagNombre:'Ansiedad Social',tiempo:'3 min',titulo:'Por qué te da vergüenza pedir ayuda',cuerpo:'<p>Vivimos en una cultura que premia la autosuficiencia. "Yo puedo solo", "no quiero molestar", "no es para tanto". Estas frases las hemos repetido tanto que ya ni las cuestionamos.</p><p>Pero pedir ayuda no es debilidad. Es reconocer que eres humano, que tienes límites, y que confías lo suficiente en alguien como para mostrarte vulnerable.</p><p>De hecho, la investigación en psicología social muestra que pedir ayuda refuerza los vínculos. La persona a la que se lo pedimos suele sentirse valorada, no molestada.</p><p>La próxima vez que necesites algo, intenta pedirlo directamente. Sin rodeos, sin justificarte en exceso. Solo: necesito ayuda con esto. Pruébalo.</p>'},
+        {cat:'relaciones',tagClass:'tag-relaciones',tagNombre:'Relaciones',tiempo:'6 min',titulo:'Cuando una amistad te agota más de lo que te da',cuerpo:'<p>Hay amistades que te cargan y amistades que te vacían. Las primeras te dejan con energía, con ganas de más. Las segundas te dejan agotado, irritable, sintiéndote peor que antes de quedar.</p><p>Reconocer esto no te hace mala persona. Te hace alguien con límites sanos.</p><p>Las relaciones tóxicas no siempre son dramáticas ni obvias. A veces son simplemente personas con las que nunca puedes ser tú mismo, que convierten cada conversación en una competición o que solo aparecen cuando necesitan algo.</p><p>No tienes que cortar de golpe. Puedes simplemente dejar de invertir tanta energía. Reduce la frecuencia, pon límites suaves. Tu energía es finita y merece ir a donde te hace bien.</p>'},
+        {cat:'bienestar',tagClass:'tag-bienestar',tagNombre:'Bienestar y Hábitos',tiempo:'4 min',titulo:'El hábito más pequeño que cambia todo',cuerpo:'<p>Olvidate de las rutinas de madrugada con 17 pasos. La ciencia del comportamiento dice que el cambio real viene de hábitos tan pequeños que resulta imposible fracasar.</p><p>Un vaso de agua al levantarte. Cinco minutos andando. Escribir una frase en un diario. Estos micro-hábitos no parecen gran cosa, pero tienen un efecto compuesto brutal.</p><p>El truco es anclarlos a algo que ya haces: siempre que hagas X, añade Y. Siempre que te laves los dientes, haz tres respiraciones profundas. Siempre que pongas el despertador, escribe cómo te sientes.</p><p>Con el tiempo, estos pequeños rituales se convierten en la estructura que te sostiene cuando todo lo demás está patas arriba.</p>'},
+        {cat:'depresion',tagClass:'tag-depresion',tagNombre:'Depresión y Tristeza',tiempo:'5 min',titulo:'Días grises: cuando no pasa nada malo pero tampoco bien',cuerpo:'<p>No siempre hay un motivo. A veces simplemente te levantas y todo parece apagado. No estás triste por algo concreto, solo vacío. Sin ganas.</p><p>Esto tiene nombre: se llama anhedonia, y es más común de lo que crees. No es depresión necesariamente, aunque puede serlo. Es simplemente que el cerebro a veces se queda sin combustible.</p><p>Lo peor que puedes hacer en esos días es intentar forzarte a sentirte bien o culparte por no estarlo. Eso solo añade presión a algo que ya pesa.</p><p>Lo que sí ayuda: salir aunque sea 10 minutos, hablar con alguien aunque no tengas nada que contar, hacer algo pequeño con las manos. No para solucionar nada, sino para recordarle al cuerpo que sigue aquí.</p>'},
+        {cat:'estudios',tagClass:'tag-estudios',tagNombre:'Estudios',tiempo:'5 min',titulo:'Procrastinar no es pereza: es miedo',cuerpo:'<p>Si procrastinas, seguramente ya te has llamado vago o irresponsable. Pero hay algo que nadie te cuenta: la procrastinación casi nunca tiene que ver con la pereza.</p><p>Tiene que ver con el miedo. Miedo a empezar y que salga mal. Miedo a que el resultado no esté a la altura de lo que imaginas. Miedo a que si te esfuerzas y fallas, ya no tengas excusa.</p><p>Mientras no empieces, técnicamente todavía puedes hacerlo bien. Empezar implica aceptar que puede salir mal, y eso da vértigo.</p><p>La solución no es motivación, es reducir la amenaza. Empieza con algo tan pequeño que no pueda salir mal: abrir el documento, escribir una frase, leer una página. El cerebro, una vez en marcha, suele querer continuar.</p>'},
+        {cat:'relaciones',tagClass:'tag-relaciones',tagNombre:'Relaciones',tiempo:'4 min',titulo:'Soledad en un mundo hiperconectado',cuerpo:'<p>Puedes tener cientos de seguidores, estar en diez grupos de WhatsApp y aun así sentirte profundamente solo. Porque la soledad no es falta de gente, es falta de conexión real.</p><p>Las redes sociales nos dan la ilusión de compañía sin los ingredientes que hacen que la compañía valga algo: el tiempo, la atención, la vulnerabilidad compartida.</p><p>La soledad moderna es especialmente dura porque no está socialmente aceptada. Se supone que estamos más conectados que nunca, así que sentirte solo parece un fallo tuyo.</p><p>No lo es. Es una respuesta lógica a un sistema que prioriza la cantidad de contactos sobre la calidad de los vínculos. La solución pasa por apostar por menos relaciones pero más profundas.</p>'},
+        {cat:'bienestar',tagClass:'tag-bienestar',tagNombre:'Bienestar y Hábitos',tiempo:'3 min',titulo:'Dormir bien no es un lujo, es una necesidad',cuerpo:'<p>Dormir poco se ha normalizado tanto que casi parece una medalla. Duermo 5 horas y funciono bien es una frase que escuchamos constantemente. Pero el cerebro no funciona bien con poco sueño: se adapta, que no es lo mismo.</p><p>Con privación crónica de sueño, la memoria, la regulación emocional y la capacidad de concentración se deterioran de forma significativa.</p><p>La pantalla antes de dormir es el enemigo número uno. La luz azul retrasa la producción de melatonina hasta 2 horas. Una hora sin pantalla antes de acostarte puede cambiar radicalmente la calidad de tu sueño desde la primera noche.</p><p>Empieza esta noche. Deja el móvil en otra habitación o con modo avión. Tu cerebro te lo agradecerá mañana.</p>'}
+      ];
+
+      document.querySelectorAll('.filtro-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filtro-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const cat = btn.dataset.cat;
+          const cards = document.querySelectorAll('.articulo-card');
+          let v = 0;
+          cards.forEach(c => { if (cat==='todos'||c.dataset.cat===cat){c.classList.remove('oculto');v++;}else c.classList.add('oculto'); });
+          document.getElementById('contador').textContent = `Mostrando ${v} artículo${v!==1?'s':''}`;
+        });
+      });
+
+      function abrirArticulo(i) {
+        const a = ARTICULOS[i];
+        document.getElementById('modal-tag').innerHTML = `<span class="articulo-tag ${a.tagClass}">${a.tagNombre}</span> <span style="font-size:0.8rem;color:var(--cafe-tostado);opacity:0.5;margin-left:8px">⏱ ${a.tiempo}</span>`;
+        document.getElementById('modal-titulo').textContent = a.titulo;
+        document.getElementById('modal-meta').textContent = 'Equipo EnMood · EnMood Revista';
+        document.getElementById('modal-cuerpo').innerHTML = a.cuerpo;
+        document.getElementById('modal-art').classList.add('show');
+        document.body.style.overflow = 'hidden';
+      }
+      function cerrarArticulo() { document.getElementById('modal-art').classList.remove('show'); document.body.style.overflow=''; }
+      function cerrarSiOverlay(e) { if(e.target===document.getElementById('modal-art')) cerrarArticulo(); }
+
+    function toggleChat() { document.getElementById("chatWindow").classList.toggle("show"); }
+    function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
+    async function sendMsg() {
+      const input = document.getElementById("chatInput");
+      const txt = input.value.trim();
+      if (!txt) return;
+      const msgs = document.getElementById("chatMessages");
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg user">${txt}</div>`);
+      input.value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg bot typing" id="typingMsg">Pipo está escribiendo...</div>`);
+      msgs.scrollTop = msgs.scrollHeight;
+      try {
+        const reply = await getGeminiReply(txt);
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">${reply}</div>`);
+      } catch (error) {
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">Ups, ahora mismo no puedo responder.</div>`);
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  </script>
+      }
+    </script>
+    <script src="js/pipo.js"></script>
+    <script src="js/hambur.js"></script>
+    <script src="js/enmood-auth.js"></script>
+  </body>
+</html>

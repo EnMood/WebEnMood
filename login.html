@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iniciar Sesión – EnMood</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+    <style>
+      :root {
+        --avena: #efe6dd;
+        --beige-arena: #d2bbab;
+        --marron-oscuro: rgba(75, 66, 60, 0.15);
+        --cafe-tostado: #4b423c;
+        --verde-salvia: #9caea9;
+        --arcilla-suave: #c8a696;
+        --blanco: #ffffff;
+        --sombra: rgba(75, 66, 60, 0.1);
+      }
+
+      .login-section {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px 5%;
+      }
+
+      .login-card {
+        max-width: 480px;
+        margin: 0 auto;
+        width: 100%;
+        background: var(--avena);
+        border-radius: 24px;
+        padding: 48px 40px;
+        box-shadow: 0 10px 40px var(--sombra);
+      }
+
+      .login-card h2 {
+        color: var(--cafe-tostado);
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+      .login-card .subtitle {
+        color: var(--cafe-tostado);
+        opacity: 0.7;
+        font-size: 1rem;
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+      .form-group label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--cafe-tostado);
+        margin-bottom: 8px;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 13px 16px;
+        border-radius: 14px;
+        border: 1.5px solid var(--marron-oscuro);
+        font-family: "Outfit", sans-serif;
+        font-size: 1rem;
+        background: var(--beige-arena);
+        color: var(--cafe-tostado);
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .form-group input:focus {
+        border-color: var(--verde-salvia);
+        box-shadow: 0 0 0 3px rgba(156, 174, 169, 0.2);
+      }
+      .form-group input.error {
+        border-color: #c0392b;
+        box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+      }
+
+      .error-msg {
+        display: none;
+        background: rgba(192, 57, 43, 0.09);
+        border: 1px solid rgba(192, 57, 43, 0.25);
+        color: #c0392b;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+        font-weight: 500;
+      }
+      .error-msg.show {
+        display: block;
+      }
+
+      .btn-login-submit {
+        width: 100%;
+        padding: 14px;
+        border-radius: 50px;
+        border: none;
+        background: var(--arcilla-suave);
+        color: var(--blanco);
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 1.05rem;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        margin-top: 8px;
+      }
+      .btn-login-submit:hover {
+        background: var(--cafe-tostado);
+        transform: scale(1.02);
+      }
+      .btn-login-submit:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .login-footer-text {
+        text-align: center;
+        margin-top: 24px;
+        font-size: 0.95rem;
+        color: var(--cafe-tostado);
+        opacity: 0.8;
+      }
+      .login-footer-text a {
+        color: var(--arcilla-suave);
+        font-weight: 700;
+        text-decoration: none;
+      }
+      .login-footer-text a:hover {
+        text-decoration: underline;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 24px 0;
+        color: var(--cafe-tostado);
+        opacity: 0.4;
+        font-size: 0.85rem;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--marron-oscuro);
+      }
+
+      /* Modo registro */
+      #modo-registro {
+        display: none;
+      }
+
+      .modo-toggle {
+        text-align: center;
+        margin-top: 20px;
+      }
+      .modo-toggle button {
+        background: none;
+        border: none;
+        color: var(--arcilla-suave);
+        font-family: "Outfit", sans-serif;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        .login-card {
+          padding: 32px 24px;
+        }
+        .login-card h2 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo">
+        <img src="img/enmood.png" alt="Logo" />
+        EnMood
+      </a>
+      <button
+        class="nav-toggle"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        ☰
+      </button>
+      <nav class="nav-links" id="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="quienes.html">Quiénes Somos</a>
+        <a href="psicologos.html">Psicólogos</a>
+        <a href="contenidos.html">Contenidos</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="foro.html">Foro</a>
+        <a href="contactanos.html">Contacto</a>
+      </nav>
+      <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+    </header>
+
+    <section class="login-section">
+      <div class="login-card">
+        <!-- TÍTULO (cambia según modo) -->
+        <h2 id="card-titulo">Acceso a EnMood</h2>
+        <p class="subtitle" id="card-subtitulo">
+          Entra a tu refugio seguro y conecta con la comunidad.
+        </p>
+
+        <!-- MENSAJE DE ERROR -->
+        <div class="error-msg" id="error-msg"></div>
+
+        <!-- ===== FORMULARIO LOGIN ===== -->
+        <div id="modo-login">
+          <div class="form-group">
+            <label for="loginUser">Nombre de usuario</label>
+            <input
+              type="text"
+              id="loginUser"
+              placeholder="Ej. paula_uni"
+              autocomplete="username"
+            />
+          </div>
+          <div class="form-group">
+            <label for="loginPass">Contraseña</label>
+            <input
+              type="password"
+              id="loginPass"
+              placeholder="Tu contraseña..."
+              autocomplete="current-password"
+            />
+          </div>
+          <button class="btn-login-submit" onclick="hacerLogin()">
+            Entrar al foro →
+          </button>
+
+          <div class="divider">o</div>
+
+          <div class="login-footer-text">
+            <p>
+              ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="quienes.html">El Equipo</a>
+        <a href="login.html">Acceso y Registro</a>
+        <a href="legal.html">Avisos Legales</a>
+        <a href="privacy.html">Privacidad</a>
+      </div>
+      <div
+        style="
+          margin-bottom: 20px;
+          color: var(--cafe-tostado);
+          font-size: 0.95rem;
+          text-align: center;
+        "
+      >
+        Proyecto universitario para la concienciación sobre la salud mental
+        juvenil.<br />
+        Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+      </div>
+      <div class="footer-bottom" style="text-align: center">
+        © 2026 EnMood. Todos los derechos reservados.
+      </div>
+    </footer>
+
+    <script src="js/hambur.js"></script>
+    <script src="js/enmood-auth.js"></script>
+
+    <script>
+      // ── Si ya hay sesión, ir directo al foro ──
+      window.addEventListener("load", () => {
+        const user = JSON.parse(
+          localStorage.getItem("enmood_current_user") || "null",
+        );
+        if (user) window.location.href = "foroindex.html";
+      });
+
+      // ── Helpers ──
+      function mostrarError(msg) {
+        const el = document.getElementById("error-msg");
+        el.textContent = msg;
+        el.classList.add("show");
+      }
+      function ocultarError() {
+        document.getElementById("error-msg").classList.remove("show");
+      }
+      function getUsuarios() {
+        return JSON.parse(localStorage.getItem("enmood_usuarios") || "[]");
+      }
+      function guardarUsuarios(lista) {
+        localStorage.setItem("enmood_usuarios", JSON.stringify(lista));
+      }
+      function iniciarSesion(username) {
+        localStorage.setItem(
+          "enmood_current_user",
+          JSON.stringify({ username }),
+        );
+        localStorage.setItem("enmood_nick", username);
+        localStorage.setItem("enmood_logged_in", "true");
+        window.location.href = "foroindex.html";
+      }
+
+      // ── LOGIN ──
+      function hacerLogin() {
+        ocultarError();
+        const username = document.getElementById("loginUser").value.trim();
+        const pass = document.getElementById("loginPass").value;
+
+        if (!username || !pass) {
+          mostrarError("Por favor rellena todos los campos.");
+          return;
+        }
+
+        const usuarios = getUsuarios();
+        const encontrado = usuarios.find(
+          (u) => u.username === username && u.pass === pass,
+        );
+
+        if (!encontrado) {
+          // Si no hay usuarios registrados aún, permitir acceso libre (demo)
+          if (usuarios.length === 0) {
+            iniciarSesion(username);
+            return;
+          }
+          mostrarError("Usuario o contraseña incorrectos.");
+          return;
+        }
+
+        iniciarSesion(encontrado.username);
+      }
+
+      // ── REGISTRO ──
+      function hacerRegistro() {
+        ocultarError();
+        const username = document.getElementById("regUser").value.trim();
+        const pass = document.getElementById("regPass").value;
+        const pass2 = document.getElementById("regPass2").value;
+
+        if (!username || !pass || !pass2) {
+          mostrarError("Por favor rellena todos los campos.");
+          return;
+        }
+        if (username.length < 3) {
+          mostrarError(
+            "El nombre de usuario debe tener al menos 3 caracteres.",
+          );
+          return;
+        }
+        if (pass.length < 4) {
+          mostrarError("La contraseña debe tener al menos 4 caracteres.");
+          return;
+        }
+        if (pass !== pass2) {
+          mostrarError("Las contraseñas no coinciden.");
+          return;
+        }
+
+        const usuarios = getUsuarios();
+        if (usuarios.find((u) => u.username === username)) {
+          mostrarError(
+            "Ese nombre de usuario ya está en uso. Prueba con otro.",
+          );
+          return;
+        }
+
+        usuarios.push({ username, pass });
+        guardarUsuarios(usuarios);
+        iniciarSesion(username);
+      }
+
+      // ── CAMBIAR MODO ──
+      function mostrarRegistro() {
+        ocultarError();
+        document.getElementById("modo-login").style.display = "none";
+        document.getElementById("modo-registro").style.display = "block";
+        document.getElementById("card-titulo").textContent = "Crear cuenta";
+        document.getElementById("card-subtitulo").textContent =
+          "Únete a la comunidad EnMood en un minuto.";
+      }
+      function mostrarLogin() {
+        ocultarError();
+        document.getElementById("modo-registro").style.display = "none";
+        document.getElementById("modo-login").style.display = "block";
+        document.getElementById("card-titulo").textContent = "Acceso a EnMood";
+        document.getElementById("card-subtitulo").textContent =
+          "Entra a tu refugio seguro y conecta con la comunidad.";
+      }
+
+      // ── ENTER para enviar ──
+      document.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        if (document.getElementById("modo-registro").style.display === "block")
+          hacerRegistro();
+        else hacerLogin();
+      });
+    </script>
+    <script src="js/pipo.js"></script>
+  </body>
+</html>

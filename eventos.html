@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventos Sevilla - EnMood</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="img/enmood.png" alt="Logo" />
+      EnMood
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav class="nav-links" id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="quienes.html">Quiénes Somos</a>
+      <a href="psicologos.html">Psicólogos</a>
+      <a href="contenidos.html">Contenidos</a>
+      <a href="eventos.html" class="active">Eventos</a>
+      <a href="foro.html">Foro</a>
+      <a href="contactanos.html">Contacto</a>
+    </nav>
+    <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+  </header>
+
+  <section class="section" style="min-height: 80vh">
+    <h1 class="section-title">Encuentros en Sevilla</h1>
+    <p class="section-desc">
+      Mapa actualizado de eventos, talleres de autogestión emocional y
+      terapias de grupo gratuitas para estudiantes muy cerca de ti.
+    </p>
+
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:30px; align-items:start; margin-top:40px">
+
+      <!-- MAPA -->
+      <div class="card" style="padding:20px">
+        <h3 id="mapTitle" style="color:var(--cafe-tostado); margin-bottom:20px">Punto Actual: Provincia de Sevilla</h3>
+        <iframe
+          id="mapFrame"
+          src="https://maps.google.com/maps?q=Sevilla&t=&z=12&ie=UTF8&iwloc=&output=embed"
+          width="100%" height="400"
+          style="border:0; border-radius:15px"
+          allowfullscreen="" loading="lazy">
+        </iframe>
+      </div>
+
+      <!-- DIRECTORIO -->
+      <div style="display:flex; flex-direction:column; gap:20px; text-align:left">
+
+        <div class="card" style="margin-bottom:0">
+          <h3 style="color:var(--cafe-tostado); margin-bottom:10px; font-size:1.4rem">Taller: Manejo Profundo de Ansiedad</h3>
+          <span class="tag">Universitarios Gratis</span>
+          <p style="font-size:1rem; margin-bottom:15px">Facultad de Psicología (US). Grupos reducidos para instruir técnicas reales de estudio bajo presión extrema y respiración.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a href="javascript:void(0);" onclick="changeMap('Facultad de Psicología (US)','Facultad de Psicologia Universidad de Sevilla')" class="btn-secondary" style="padding:10px 20px; font-size:0.95rem">📍 Ver en Mapa</a>
+            <a href="#" class="btn-primary" style="padding:10px 20px; font-size:0.95rem">Reservar mi plaza</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0">
+          <h3 style="color:var(--cafe-tostado); margin-bottom:10px; font-size:1.4rem">Encuentro Semanal "Café Seguro"</h3>
+          <span class="tag" style="background-color:var(--arcilla-suave)">Aportación voluntaria 5€</span>
+          <p style="font-size:1rem; margin-bottom:15px">Setas de Sevilla (Casco Antiguo - Centro). Charla abierta y libre moderada y guiada por un psicólogo sobre tratar el aislamiento encubierto de forma presencial.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a href="javascript:void(0);" onclick="changeMap('Las Setas de Sevilla Centro','Setas de Sevilla')" class="btn-secondary" style="padding:10px 20px; font-size:0.95rem">📍 Ver en Mapa</a>
+            <a href="#" class="btn-primary" style="padding:10px 20px; font-size:0.95rem">Me interesa</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:0">
+          <h3 style="color:var(--cafe-tostado); margin-bottom:10px; font-size:1.4rem">Ruta Senderismo Consciente</h3>
+          <span class="tag">Completamente Gratuito</span>
+          <p style="font-size:1rem; margin-bottom:15px">Parque del Alamillo (Exterior). Un paseo y ruta inmersiva grupal focalizada en aplicar e internalizar metodologías sobre mindfulness para calmar el cuerpo rodeado de naturaleza y amigos.</p>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a href="javascript:void(0);" onclick="changeMap('Parque del Alamillo (Naturaleza)','Parque del Alamillo Sevilla')" class="btn-secondary" style="padding:10px 20px; font-size:0.95rem">📍 Ver en Mapa</a>
+            <a href="#" class="btn-primary" style="padding:10px 20px; font-size:0.95rem">Me interesa</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CHATBOT PIPO -->
+  <button class="chat-toggle" onclick="toggleChat()">
+    <img src="img/chatbot.png" alt="Pipo Logo" />
+  </button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-title">
+        <img src="img/carapipo.png" alt="Pipo" /> Pipo, tu apoyo
+      </div>
+      <button onclick="toggleChat()">✖</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Hola. ¿En qué puedo ayudarte o qué te gustaría conversar hoy?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Escribe aquí..." onkeypress="handleEnter(event)" />
+      <button onclick="sendMsg()">Enviar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a>
+      <a href="quienes.html">El Equipo</a>
+      <a href="login.html">Acceso y Registro</a>
+      <a href="legal.html">Avisos Legales</a>
+      <a href="privacy.html">Privacidad</a>
+    </div>
+    <div style="margin-bottom:20px; color:var(--cafe-tostado); font-size:0.95rem; text-align:center">
+      Proyecto universitario para la concienciación sobre la salud mental juvenil.<br />
+      Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+    </div>
+    <div class="footer-bottom">&copy; 2026 EnMood. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    function changeMap(title, query) {
+      document.getElementById("mapTitle").innerText = "Viendo el punto: " + title;
+      document.getElementById("mapFrame").src =
+        "https://maps.google.com/maps?q=" + encodeURIComponent(query) + "&t=&z=16&ie=UTF8&iwloc=&output=embed";
+      if (window.innerWidth < 768) {
+        document.getElementById("mapTitle").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+    function toggleChat() { document.getElementById("chatWindow").classList.toggle("show"); }
+    function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
+    async function sendMsg() {
+      const input = document.getElementById("chatInput");
+      const txt = input.value.trim();
+      if (!txt) return;
+      const msgs = document.getElementById("chatMessages");
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg user">${txt}</div>`);
+      input.value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg bot typing" id="typingMsg">Pipo está escribiendo...</div>`);
+      msgs.scrollTop = msgs.scrollHeight;
+      try {
+        const reply = await getGeminiReply(txt);
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">${reply}</div>`);
+      } catch (error) {
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">Ups, ahora mismo no puedo responder.</div>`);
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+ 
+  </script>
+   <script src="js/pipo.js"></script>
+  <script src="js/enmood-auth.js"></script>
+  <script src="js/hambur.js"></script>
+</body>
+</html>

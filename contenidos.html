@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contenidos - EnMood</title>
+    <link rel="stylesheet" href="css/estilo.css" />
+  </head>
+  <body>
+
+    <header class="header">
+      <a href="index.html" class="logo">
+        <img src="img/enmood.png" alt="Logo" />
+        EnMood
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+      <nav class="nav-links" id="main-nav">
+        <a href="index.html">Inicio</a>
+        <a href="quienes.html">Quiénes Somos</a>
+        <a href="psicologos.html">Psicólogos</a>
+        <a href="contenidos.html" class="active">Contenidos</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="foro.html">Foro</a>
+        <a href="contactanos.html">Contacto</a>
+      </nav>
+      <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+    </header>
+
+    <section class="section" style="padding-top: 40px; min-height: 80vh">
+      <h1 class="section-title">Nuestros Contenidos</h1>
+      <p class="section-desc" style="margin-bottom: 50px">
+        El lugar con todo lo que necesitas para tu salud mental, completamente estructurado y separado.
+      </p>
+      <div class="grid">
+        <div class="hub-card">
+          <h2 style="margin-bottom:15px; color:var(--cafe-tostado); font-size:1.8rem">Artículos Destacados</h2>
+          <p style="margin-bottom:30px">Profundiza en la lectura de temas de psicología actual sin usar pesados tecnicismos en nuestra revista interna.</p>
+          <a href="articulos.html" class="btn-primary" style="width:100%">Ir a Artículos</a>
+        </div>
+        <div class="hub-card">
+          <h2 style="margin-bottom:15px; color:var(--cafe-tostado); font-size:1.8rem">Tips Rápidos</h2>
+          <p style="margin-bottom:30px">Consejos accionables directos al grano para poder aplicar diariamente y recuperar el control en menos de 5 minutos.</p>
+          <a href="tips.html" class="btn-secondary" style="width:100%">Ir a Tips de Ayuda</a>
+        </div>
+        <div class="hub-card">
+          <h2 style="margin-bottom:15px; color:var(--cafe-tostado); font-size:1.8rem">Datos de Interés</h2>
+          <p style="margin-bottom:30px">Descubre estadísticas estatales sobre la salud mental que te harán ver lo absurdamente normal que es lo que te pasa.</p>
+          <a href="datos.html" class="btn-secondary" style="width:100%">Ir a Datos Oficiales</a>
+        </div>
+        <div class="hub-card">
+          <h2 style="margin-bottom:15px; color:var(--cafe-tostado); font-size:1.8rem">Testimonios</h2>
+          <p style="margin-bottom:30px">Historias reales de jóvenes con depresión o ansiedad que han querido compartir en abierto su viaje de sanación con nosotros.</p>
+          <a href="testimonios.html" class="btn-primary" style="width:100%">Ir a Historias Reales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATBOT PIPO -->
+    <button class="chat-toggle" onclick="toggleChat()">
+      <img src="img/chatbot.png" alt="Pipo Logo" />
+    </button>
+    <div class="chat-window" id="chatWindow">
+      <div class="chat-header">
+        <div class="chat-header-title">
+          <img src="img/carapipo.png" alt="Pipo" /> Pipo, tu apoyo
+        </div>
+        <button onclick="toggleChat()">✖</button>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="msg bot">Hola. ¿En qué puedo ayudarte o qué te gustaría conversar hoy?</div>
+      </div>
+      <div class="chat-input">
+        <input type="text" id="chatInput" placeholder="Escribe aquí..." onkeypress="handleEnter(event)" />
+        <button onclick="sendMsg()">Enviar</button>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-links">
+        <a href="index.html">Inicio</a>
+        <a href="quienes.html">El Equipo</a>
+        <a href="login.html">Acceso y Registro</a>
+        <a href="legal.html">Avisos Legales</a>
+        <a href="privacy.html">Privacidad</a>
+      </div>
+      <div style="margin-bottom:20px; color:var(--cafe-tostado); font-size:0.95rem; text-align:center">
+        Proyecto universitario para la concienciación sobre la salud mental juvenil.<br />
+        Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+      </div>
+      <div class="footer-bottom">&copy; 2026 EnMood. Todos los derechos reservados.</div>
+    </footer>
+
+    <script>
+    function toggleChat() { document.getElementById("chatWindow").classList.toggle("show"); }
+    function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
+    async function sendMsg() {
+      const input = document.getElementById("chatInput");
+      const txt = input.value.trim();
+      if (!txt) return;
+      const msgs = document.getElementById("chatMessages");
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg user">${txt}</div>`);
+      input.value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg bot typing" id="typingMsg">Pipo está escribiendo...</div>`);
+      msgs.scrollTop = msgs.scrollHeight;
+      try {
+        const reply = await getGeminiReply(txt);
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">${reply}</div>`);
+      } catch (error) {
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">Ups, ahora mismo no puedo responder.</div>`);
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  </script>
+      }
+    </script>
+     <script src="js/pipo.js"></script>
+    <script src="js/hambur.js"></script>
+    <script src="js/enmood-auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tips Rápidos - EnMood</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+  <style>
+    .tips-hero { text-align:center; padding:60px 5% 0; max-width:1200px; margin:0 auto; }
+    .tips-hero h1 { font-size:2.8rem; font-weight:800; color:var(--cafe-tostado); margin-bottom:10px; }
+    .tips-hero p  { font-size:1.1rem; color:var(--cafe-tostado); opacity:0.7; max-width:560px; margin:0 auto 40px; }
+
+    .tips-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:28px; max-width:1200px; margin:48px auto 80px; padding:0 5%; }
+
+    .tip-card { background:var(--avena); border-radius:20px; overflow:hidden; box-shadow:0 6px 24px var(--sombra); transition:transform 0.28s ease,box-shadow 0.28s ease; display:flex; flex-direction:column; cursor:pointer; }
+    .tip-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(75,66,60,0.15); }
+    .tip-banda { height:6px; width:100%; }
+    .banda-verde { background:var(--verde-salvia); }
+    .banda-arcilla { background:var(--arcilla-suave); }
+    .banda-lila { background:#b39ddb; }
+    .banda-azul { background:#90caf9; }
+
+    .tip-body { padding:28px 28px 22px; flex:1; display:flex; flex-direction:column; }
+    .tip-meta { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+    .tip-icono { font-size:1.6rem; line-height:1; }
+    .tip-tag { font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:20px; color:var(--blanco); text-transform:uppercase; letter-spacing:0.04em; }
+    .tag-verde { background:var(--verde-salvia); }
+    .tag-arcilla { background:var(--arcilla-suave); }
+    .tag-lila { background:#b39ddb; }
+    .tag-azul { background:#90caf9; color:var(--cafe-tostado); }
+
+    .tip-titulo { font-size:1.3rem; font-weight:800; color:var(--cafe-tostado); margin-bottom:12px; line-height:1.3; }
+    .tip-intro { font-size:0.93rem; color:var(--cafe-tostado); opacity:0.75; line-height:1.65; margin-bottom:20px; }
+
+    .tip-pasos { list-style:none; padding:0; margin:0 0 20px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .tip-pasos li { display:flex; gap:12px; align-items:flex-start; font-size:0.92rem; color:var(--cafe-tostado); line-height:1.55; }
+    .tip-num { display:flex; align-items:center; justify-content:center; min-width:26px; height:26px; background:var(--cafe-tostado); color:var(--blanco); border-radius:50%; font-size:0.75rem; font-weight:800; margin-top:2px; }
+
+    .tip-footer { display:flex; align-items:center; justify-content:space-between; padding-top:16px; border-top:1px solid var(--marron-oscuro); }
+    .tip-duracion { font-size:0.8rem; color:var(--cafe-tostado); opacity:0.55; font-weight:500; }
+    .tip-destacado { background:var(--beige-arena); border:1.5px solid var(--marron-oscuro); border-radius:12px; padding:14px 16px; margin-bottom:20px; font-size:0.88rem; color:var(--cafe-tostado); line-height:1.6; font-style:italic; opacity:0.85; }
+
+    .back-wrap { text-align:center; margin:0 0 60px; }
+
+    @media (max-width:768px) {
+      .tips-hero h1 { font-size:2rem; }
+      .tips-grid { grid-template-columns:1fr; gap:18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo"><img src="img/enmood.png" alt="Logo" />EnMood</a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+    <nav class="nav-links" id="main-nav">
+      <a href="index.html">Inicio</a>
+      <a href="quienes.html">Quiénes Somos</a>
+      <a href="psicologos.html">Psicólogos</a>
+      <a href="contenidos.html" class="active">Contenidos</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="foro.html">Foro</a>
+      <a href="contactanos.html">Contacto</a>
+    </nav>
+    <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+  </header>
+
+  <div class="tips-hero">
+    <h1>Tips de Ayuda Diaria</h1>
+    <p>Técnicas probadas que caben en un bolsillo. Para los momentos en que más lo necesitas.</p>
+  </div>
+
+  <div class="tips-grid">
+
+    <article class="tip-card">
+      <div class="tip-banda banda-verde"></div>
+      <div class="tip-body">
+        <div class="tip-meta">
+          <span class="tip-icono">🌿</span>
+          <span class="tip-tag tag-verde">Ansiedad</span>
+          <span style="font-size:0.78rem;color:var(--cafe-tostado);opacity:0.5;font-weight:500;margin-left:auto">⏱ 1 min</span>
+        </div>
+        <h2 class="tip-titulo">Método Grounding 5-4-3-2-1</h2>
+        <p class="tip-intro">Para parar en seco una crisis de pánico, frustración o nervios. Usado internacionalmente. Funciona desde la primera vez.</p>
+        <div class="tip-destacado">Observa tu habitación en silencio y nombra lentamente dentro de tu mente:</div>
+        <ul class="tip-pasos">
+          <li><span class="tip-num">5</span><span>Cosas que <strong>ves</strong> a tu alrededor. Descríbelas con detalle.</span></li>
+          <li><span class="tip-num">4</span><span>Texturas de objetos que puedas <strong>tocar</strong> ahora mismo.</span></li>
+          <li><span class="tip-num">3</span><span>Sonidos que puedas <strong>oír</strong> de fondo.</span></li>
+          <li><span class="tip-num">2</span><span><strong>Olores</strong>, cercanos o lejanos.</span></li>
+          <li><span class="tip-num">1</span><span>Cosa <strong>positiva</strong> sobre ti o el simple hecho de estar aquí hoy.</span></li>
+        </ul>
+        <div class="tip-footer">
+          <span class="tip-duracion">Equipo EnMood</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="tip-card">
+      <div class="tip-banda banda-azul"></div>
+      <div class="tip-body">
+        <div class="tip-meta">
+          <span class="tip-icono">🌙</span>
+          <span class="tip-tag tag-azul">Hábitos</span>
+          <span style="font-size:0.78rem;color:var(--cafe-tostado);opacity:0.5;font-weight:500;margin-left:auto">⏱ 2 min</span>
+        </div>
+        <h2 class="tip-titulo">Dormir como un estudiante debe</h2>
+        <p class="tip-intro">Un requerimiento biológico inamovible que transforma tu energía desde la primera noche.</p>
+        <ul class="tip-pasos">
+          <li><span class="tip-num">1</span><span>Desconecta pantallas <strong>mínimo 1 hora</strong> antes de dormir. La luz azul retrasa la melatonina hasta 2 horas.</span></li>
+          <li><span class="tip-num">2</span><span>Pon el móvil en <strong>modo avión</strong> o en otra habitación. Sin excepciones.</span></li>
+          <li><span class="tip-num">3</span><span>Mantén un <strong>horario constante</strong> para acostarte y levantarte, incluso en finde.</span></li>
+          <li><span class="tip-num">4</span><span>Si no puedes dormir, no te quedes mirando el techo. Levántate, haz algo tranquilo 15 min y vuelve.</span></li>
+        </ul>
+        <div class="tip-destacado">Garantizamos resultados desde la primera noche si mantienes la pantalla apagada esa hora previa.</div>
+        <div class="tip-footer">
+          <span class="tip-duracion">Equipo EnMood</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="tip-card">
+      <div class="tip-banda banda-arcilla"></div>
+      <div class="tip-body">
+        <div class="tip-meta">
+          <span class="tip-icono">💨</span>
+          <span class="tip-tag tag-arcilla">Estrés</span>
+          <span style="font-size:0.78rem;color:var(--cafe-tostado);opacity:0.5;font-weight:500;margin-left:auto">⏱ 2 min</span>
+        </div>
+        <h2 class="tip-titulo">Respiración 4-7-8</h2>
+        <p class="tip-intro">Técnica validada por la neurociencia del sueño. Activa el sistema nervioso parasimpático en cuestión de segundos.</p>
+        <ul class="tip-pasos">
+          <li><span class="tip-num">1</span><span>Inhala por la nariz contando <strong>4 segundos</strong>.</span></li>
+          <li><span class="tip-num">2</span><span>Retén el aire contando <strong>7 segundos</strong>.</span></li>
+          <li><span class="tip-num">3</span><span>Exhala lentamente por la boca contando <strong>8 segundos</strong>.</span></li>
+          <li><span class="tip-num">4</span><span>Repite el ciclo <strong>4 veces</strong> seguidas.</span></li>
+        </ul>
+        <div class="tip-destacado">Úsala antes de exámenes, antes de dormir o cuando sientas que el pecho se tensa.</div>
+        <div class="tip-footer">
+          <span class="tip-duracion">Equipo EnMood</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="tip-card">
+      <div class="tip-banda banda-lila"></div>
+      <div class="tip-body">
+        <div class="tip-meta">
+          <span class="tip-icono">✨</span>
+          <span class="tip-tag tag-lila">Bienestar</span>
+          <span style="font-size:0.78rem;color:var(--cafe-tostado);opacity:0.5;font-weight:500;margin-left:auto">⏱ 1 min</span>
+        </div>
+        <h2 class="tip-titulo">El microhábito de los 2 minutos</h2>
+        <p class="tip-intro">Si algo te cuesta menos de 2 minutos, hazlo ahora. Esta regla elimina el 80% de la procrastinación diaria.</p>
+        <ul class="tip-pasos">
+          <li><span class="tip-num">1</span><span>Identifica una tarea que llevas evitando. ¿Puedes empezarla en <strong>2 minutos</strong>?</span></li>
+          <li><span class="tip-num">2</span><span>Si sí: hazla ahora mismo, <strong>sin pensar</strong> más.</span></li>
+          <li><span class="tip-num">3</span><span>Si no: <strong>anótala</strong> en papel físico y pon fecha real.</span></li>
+          <li><span class="tip-num">4</span><span>Ancla el hábito: <em>cuando abra el portátil, escribo una frase.</em></span></li>
+        </ul>
+        <div class="tip-footer">
+          <span class="tip-duracion">Equipo EnMood</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="back-wrap">
+    <a href="contenidos.html" class="btn-login" style="display:inline-block">← Atrás a Contenidos</a>
+  </div>
+
+  <button class="chat-toggle" onclick="toggleChat()">
+    <img src="img/chatbot.png" alt="Pipo Logo" />
+  </button>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-title"><img src="img/carapipo.png" alt="Pipo" /> Pipo, tu apoyo</div>
+      <button onclick="toggleChat()">✖</button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+      <div class="msg bot">Hola. ¿En qué puedo ayudarte o qué te gustaría conversar hoy?</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="chatInput" placeholder="Escribe aquí..." onkeypress="handleEnter(event)" />
+      <button onclick="sendMsg()">Enviar</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Inicio</a><a href="quienes.html">El Equipo</a>
+      <a href="login.html">Acceso y Registro</a><a href="legal.html">Avisos Legales</a><a href="privacy.html">Privacidad</a>
+    </div>
+    <div style="margin-bottom:20px;color:var(--cafe-tostado);font-size:0.95rem;text-align:center">
+      Proyecto universitario para la concienciación sobre la salud mental juvenil.<br />
+      Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+    </div>
+    <div class="footer-bottom">&copy; 2026 EnMood. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    function toggleChat() { document.getElementById("chatWindow").classList.toggle("show"); }
+    function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
+    async function sendMsg() {
+      const input = document.getElementById("chatInput");
+      const txt = input.value.trim();
+      if (!txt) return;
+      const msgs = document.getElementById("chatMessages");
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg user">${txt}</div>`);
+      input.value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg bot typing" id="typingMsg">Pipo está escribiendo...</div>`);
+      msgs.scrollTop = msgs.scrollHeight;
+      try {
+        const reply = await getGeminiReply(txt);
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">${reply}</div>`);
+      } catch (error) {
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">Ups, ahora mismo no puedo responder.</div>`);
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+  </script>
+
+  <script src="js/pipo.js"></script>
+  <script src="js/hambur.js"></script>
+  <script src="js/enmood-auth.js"></script>
+</body>
+</html>

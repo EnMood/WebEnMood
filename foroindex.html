@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foro – EnMood</title>
+  <link rel="stylesheet" href="css/estilo.css" />
+  <style>
+    :root {
+      --avena: #EFE6DD;
+      --beige-arena: #D2BBAB;
+      --marron-oscuro: rgba(75,66,60,0.15);
+      --cafe-tostado: #4B423C;
+      --verde-salvia: #9CAEA9;
+      --arcilla-suave: #C8A696;
+      --blanco: #ffffff;
+      --sombra: rgba(75,66,60,0.1);
+    }
+    .foro-hero {
+      background: linear-gradient(135deg, var(--avena) 60%, #d5cac2 100%);
+      border-radius: 24px; padding: 48px 40px 36px; margin-bottom: 32px;
+      text-align: center; box-shadow: 0 8px 32px var(--sombra); position: relative; overflow: hidden;
+    }
+    .foro-hero::before {
+      content: ''; position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(156,174,169,0.18) 0%, transparent 70%); pointer-events: none;
+    }
+    .foro-hero h1 { font-size: 2.4rem; font-weight: 800; color: var(--cafe-tostado); margin-bottom: 10px; }
+    .foro-hero p  { color: var(--cafe-tostado); opacity: 0.75; font-size: 1.05rem; max-width: 520px; margin: 0 auto 24px; }
+    .foro-tabs { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .foro-tab {
+      padding: 10px 26px; border-radius: 50px; border: 2px solid var(--marron-oscuro);
+      background: transparent; color: var(--cafe-tostado);
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.95rem;
+      cursor: pointer; transition: all 0.22s;
+    }
+    .foro-tab:hover { background: var(--marron-oscuro); }
+    .foro-tab.active { background: var(--cafe-tostado); color: var(--blanco); border-color: var(--cafe-tostado); }
+    .foro-grid { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+    .salas-card {
+      background: var(--avena); border-radius: 20px; padding: 24px;
+      box-shadow: 0 6px 24px var(--sombra); position: sticky; top: 100px;
+    }
+    .salas-card h2 {
+      font-size: 1.1rem; font-weight: 700; color: var(--cafe-tostado);
+      margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--marron-oscuro);
+    }
+    .sala-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: 14px; cursor: pointer;
+      transition: background 0.2s; margin-bottom: 6px; border: 2px solid transparent;
+    }
+    .sala-item:hover { background: var(--marron-oscuro); }
+    .sala-item.active { background: rgba(75,66,60,0.08); border-color: var(--verde-salvia); }
+    .sala-emoji { font-size: 1.3rem; flex-shrink: 0; }
+    .sala-info  { flex: 1; min-width: 0; }
+    .sala-nombre { font-weight: 600; font-size: 0.9rem; color: var(--cafe-tostado); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sala-count  { font-size: 0.78rem; color: var(--verde-salvia); font-weight: 500; }
+    .sala-badge  { background: var(--arcilla-suave); color: var(--blanco); font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; min-width: 22px; text-align: center; }
+    .foro-main-card {
+      background: var(--avena); border-radius: 20px;
+      box-shadow: 0 6px 24px var(--sombra); overflow: hidden;
+      min-height: 560px; display: flex; flex-direction: column;
+    }
+    .panel-header {
+      background: linear-gradient(90deg, var(--beige-arena) 0%, var(--avena) 100%);
+      padding: 20px 24px; border-bottom: 1px solid var(--marron-oscuro);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .panel-header-left { display: flex; align-items: center; gap: 10px; }
+    .panel-sala-emoji  { font-size: 1.6rem; }
+    .panel-sala-nombre { font-weight: 800; font-size: 1.15rem; color: var(--cafe-tostado); }
+    .panel-sala-desc   { font-size: 0.82rem; color: var(--cafe-tostado); opacity: 0.65; }
+    .panel-mode-btns   { display: flex; gap: 8px; }
+    .mode-btn {
+      padding: 7px 18px; border-radius: 50px; border: 2px solid var(--marron-oscuro);
+      background: transparent; color: var(--cafe-tostado);
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .mode-btn.active { background: var(--verde-salvia); color: var(--blanco); border-color: var(--verde-salvia); }
+    #vista-hilos { flex: 1; display: flex; flex-direction: column; }
+    .hilos-toolbar {
+      padding: 16px 24px; display: flex; align-items: center;
+      justify-content: space-between; border-bottom: 1px solid var(--marron-oscuro);
+      gap: 10px; flex-wrap: wrap;
+    }
+    .hilos-count { font-size: 0.88rem; color: var(--cafe-tostado); opacity: 0.6; font-weight: 500; }
+    .btn-nuevo-hilo {
+      background: var(--arcilla-suave); color: var(--blanco); border: none;
+      padding: 9px 22px; border-radius: 50px;
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.9rem;
+      cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+    }
+    .btn-nuevo-hilo:hover { background: var(--cafe-tostado); transform: scale(1.04); }
+    .hilos-lista { flex: 1; padding: 16px 24px; overflow-y: auto; }
+    .hilo-item {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 0; border-bottom: 1px solid var(--marron-oscuro);
+      cursor: pointer; transition: opacity 0.18s;
+    }
+    .hilo-item:last-child { border-bottom: none; }
+    .hilo-item:hover { opacity: 0.8; }
+    .hilo-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-salvia), var(--arcilla-suave));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blanco); font-weight: 700; font-size: 1rem; flex-shrink: 0;
+    }
+    .hilo-body  { flex: 1; min-width: 0; }
+    .hilo-titulo { font-weight: 700; color: var(--cafe-tostado); font-size: 0.97rem; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hilo-meta   { font-size: 0.78rem; color: var(--cafe-tostado); opacity: 0.55; }
+    .hilo-stats  { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+    .hilo-resp-count { background: var(--marron-oscuro); padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; color: var(--cafe-tostado); }
+    .hilo-tiempo { font-size: 0.72rem; color: var(--cafe-tostado); opacity: 0.5; }
+    .hilos-empty { text-align: center; padding: 60px 20px; color: var(--cafe-tostado); opacity: 0.5; }
+    .hilos-empty p { margin-top: 10px; font-size: 0.95rem; }
+    #vista-thread { flex: 1; display: flex; flex-direction: column; }
+    .thread-header {
+      padding: 16px 24px; border-bottom: 1px solid var(--marron-oscuro);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .btn-back {
+      background: var(--marron-oscuro); border: none; padding: 8px 16px; border-radius: 50px;
+      font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 0.85rem;
+      cursor: pointer; color: var(--cafe-tostado); transition: background 0.2s; flex-shrink: 0;
+    }
+    .btn-back:hover { background: rgba(75,66,60,0.25); }
+    .thread-titulo-display { font-weight: 700; font-size: 1rem; color: var(--cafe-tostado); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .thread-posts {
+      flex: 1; overflow-y: auto; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 16px; max-height: 380px;
+    }
+    .post-item { display: flex; gap: 12px; align-items: flex-start; }
+    .post-avatar {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-salvia), var(--arcilla-suave));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blanco); font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .post-bubble { background: var(--beige-arena); border-radius: 0 16px 16px 16px; padding: 12px 16px; max-width: 85%; }
+    .post-autor  { font-weight: 700; font-size: 0.8rem; color: var(--verde-salvia); margin-bottom: 4px; }
+    .post-texto  { font-size: 0.93rem; color: var(--cafe-tostado); line-height: 1.55; }
+    .post-tiempo { font-size: 0.72rem; color: var(--cafe-tostado); opacity: 0.45; margin-top: 6px; }
+    .post-item.es-yo .post-avatar { background: linear-gradient(135deg, var(--arcilla-suave), #b87b6a); order: 2; }
+    .post-item.es-yo .post-bubble { background: rgba(200,166,150,0.22); border-radius: 16px 0 16px 16px; order: 1; }
+    #vista-chat { flex: 1; display: flex; flex-direction: column; }
+    .chat-live-mensajes {
+      flex: 1; overflow-y: auto; padding: 20px 24px;
+      display: flex; flex-direction: column; gap: 12px;
+      max-height: 380px; background: rgba(210,187,171,0.12);
+    }
+    .chat-msg { display: flex; gap: 10px; align-items: flex-end; }
+    .chat-msg-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--verde-salvia), var(--arcilla-suave));
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blanco); font-weight: 700; font-size: 0.8rem; flex-shrink: 0;
+    }
+    .chat-msg-contenido { max-width: 78%; }
+    .chat-msg-autor  { font-size: 0.72rem; font-weight: 700; color: var(--verde-salvia); margin-bottom: 3px; }
+    .chat-msg-burbuja {
+      background: var(--avena); border-radius: 4px 16px 16px 16px;
+      padding: 10px 14px; font-size: 0.9rem; color: var(--cafe-tostado);
+      line-height: 1.5; box-shadow: 0 2px 8px var(--sombra);
+    }
+    .chat-msg-hora { font-size: 0.68rem; color: var(--cafe-tostado); opacity: 0.4; margin-top: 4px; }
+    .chat-msg.propio { flex-direction: row-reverse; }
+    .chat-msg.propio .chat-msg-avatar { background: linear-gradient(135deg, var(--arcilla-suave), #b87b6a); }
+    .chat-msg.propio .chat-msg-contenido { align-items: flex-end; display: flex; flex-direction: column; }
+    .chat-msg.propio .chat-msg-burbuja { background: rgba(200,166,150,0.3); border-radius: 16px 4px 16px 16px; }
+    .foro-input-area { padding: 16px 24px; border-top: 1px solid var(--marron-oscuro); background: var(--avena); }
+    .foro-input-row  { display: flex; gap: 10px; align-items: center; }
+    .foro-input-nick {
+      width: 110px; flex-shrink: 0; padding: 10px 12px; border-radius: 14px;
+      border: 1px solid var(--marron-oscuro); font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem; background: var(--beige-arena); color: var(--cafe-tostado); outline: none;
+    }
+    .foro-input-nick:focus { border-color: var(--verde-salvia); }
+    .foro-input-msg {
+      flex: 1; padding: 10px 16px; border-radius: 14px;
+      border: 1px solid var(--marron-oscuro); font-family: 'Outfit', sans-serif;
+      font-size: 0.93rem; background: var(--beige-arena); color: var(--cafe-tostado);
+      outline: none; resize: none; height: 42px; line-height: 1.4; transition: border-color 0.2s;
+    }
+    .foro-input-msg:focus { border-color: var(--verde-salvia); }
+    .foro-send-btn {
+      background: var(--verde-salvia); color: var(--blanco); border: none;
+      width: 42px; height: 42px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s, transform 0.15s; flex-shrink: 0;
+    }
+    .foro-send-btn:hover { background: var(--cafe-tostado); transform: scale(1.08); }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(75,66,60,0.38);
+      z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: var(--avena); border-radius: 24px; padding: 36px 32px;
+      width: 100%; max-width: 480px; box-shadow: 0 20px 60px rgba(75,66,60,0.25);
+      animation: modalIn 0.25s ease;
+    }
+    @keyframes modalIn {
+      from { transform: scale(0.92) translateY(16px); opacity: 0; }
+      to   { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .modal-box h3 { font-size: 1.4rem; font-weight: 800; color: var(--cafe-tostado); margin-bottom: 20px; }
+    .modal-field { margin-bottom: 16px; }
+    .modal-field label { display: block; font-weight: 600; font-size: 0.88rem; color: var(--cafe-tostado); margin-bottom: 6px; }
+    .modal-field input, .modal-field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--marron-oscuro); font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem; background: var(--beige-arena); color: var(--cafe-tostado);
+      outline: none; transition: border-color 0.2s;
+    }
+    .modal-field input:focus, .modal-field textarea:focus { border-color: var(--verde-salvia); }
+    .modal-field textarea { resize: vertical; min-height: 100px; }
+    .modal-btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+    .btn-cancelar {
+      padding: 10px 22px; border-radius: 50px; border: 2px solid var(--marron-oscuro);
+      background: transparent; color: var(--cafe-tostado); font-family: 'Outfit', sans-serif;
+      font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-cancelar:hover { background: var(--marron-oscuro); }
+    .btn-crear {
+      padding: 10px 22px; border-radius: 50px; border: none;
+      background: var(--arcilla-suave); color: var(--blanco); font-family: 'Outfit', sans-serif;
+      font-weight: 600; cursor: pointer; transition: background 0.2s;
+    }
+    .btn-crear:hover { background: var(--cafe-tostado); }
+    .btn-borrar {
+      background: none; border: none; cursor: pointer; font-size: 0.78rem;
+      color: var(--cafe-tostado); opacity: 0; padding: 2px 6px; border-radius: 8px;
+      transition: opacity 0.2s, background 0.2s; margin-top: 4px; align-self: flex-end;
+    }
+    .post-item:hover .btn-borrar, .chat-msg:hover .btn-borrar { opacity: 0.5; }
+    .btn-borrar:hover { opacity: 1 !important; background: rgba(200,100,80,0.12); color: #c0392b; }
+    @media (max-width: 768px) {
+      .foro-grid { grid-template-columns: 1fr; }
+      .salas-card { position: static; padding: 18px; }
+      .foro-hero  { padding: 32px 20px 28px; }
+      .foro-hero h1 { font-size: 1.7rem; }
+      .panel-header { padding: 14px 16px; }
+      .hilos-toolbar { padding: 12px 16px; }
+      .hilos-lista   { padding: 10px 16px; }
+      .thread-posts, .chat-live-mensajes { padding: 14px 16px; max-height: 300px; }
+      .foro-input-area { padding: 12px 16px; }
+      .foro-input-nick { width: 85px; }
+      .modal-box { padding: 24px 20px; }
+    }
+    .hilos-lista::-webkit-scrollbar,
+    .thread-posts::-webkit-scrollbar,
+    .chat-live-mensajes::-webkit-scrollbar { width: 4px; }
+    .hilos-lista::-webkit-scrollbar-thumb,
+    .thread-posts::-webkit-scrollbar-thumb,
+    .chat-live-mensajes::-webkit-scrollbar-thumb { background: var(--beige-arena); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">
+    <img src="img/enmood.png" alt="Logo" />
+    EnMood
+  </a>
+  <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">☰</button>
+  <nav class="nav-links" id="main-nav">
+    <a href="index.html">Inicio</a>
+    <a href="quienes.html">Quiénes Somos</a>
+    <a href="psicologos.html">Psicólogos</a>
+    <a href="contenidos.html">Contenidos</a>
+    <a href="eventos.html">Eventos</a>
+    <a href="foro.html" class="active">Foro</a>
+    <a href="contactanos.html">Contacto</a>
+  </nav>
+  <a href="login.html" class="btn-login" id="loginBtn">Iniciar Sesión</a>
+</header>
+
+<main class="section" style="padding-top: 40px;">
+  <div class="foro-hero">
+    <h1>Foro de la Comunidad</h1>
+    <p>Un espacio 100% seguro para compartir, desahogarte y apoyar a otros. Puedes usar un seudónimo o ser completamente anónimo.</p>
+    <div class="foro-tabs">
+      <button class="foro-tab active" onclick="cambiarSalaTab('ansiedad')">Ansiedad</button>
+      <button class="foro-tab" onclick="cambiarSalaTab('depresion')">Tristeza</button>
+      <button class="foro-tab" onclick="cambiarSalaTab('relaciones')">Relaciones</button>
+      <button class="foro-tab" onclick="cambiarSalaTab('general')">General</button>
+    </div>
+  </div>
+
+  <div class="foro-grid">
+    <div class="salas-card">
+      <h2>Salas</h2>
+      <div id="sidebar-salas"></div>
+    </div>
+
+    <div class="foro-main-card">
+      <div class="panel-header">
+        <div class="panel-header-left">
+          <span class="panel-sala-emoji" id="panel-emoji"></span>
+          <div>
+            <div class="panel-sala-nombre" id="panel-nombre">Ansiedad y estrés</div>
+            <div class="panel-sala-desc"   id="panel-desc">Comparte lo que sientes, sin juicios</div>
+          </div>
+        </div>
+        <div class="panel-mode-btns">
+          <button class="mode-btn active" id="btn-mode-hilos" onclick="setMode('hilos')">Hilos</button>
+          <button class="mode-btn"        id="btn-mode-chat"  onclick="setMode('chat')">Chat</button>
+        </div>
+      </div>
+
+      <div id="vista-hilos">
+        <div class="hilos-toolbar">
+          <span class="hilos-count" id="hilos-count">0 hilos</span>
+          <button class="btn-nuevo-hilo" onclick="abrirModal()">✏️ Nuevo hilo</button>
+        </div>
+        <div class="hilos-lista" id="hilos-lista"></div>
+      </div>
+
+      <div id="vista-thread" style="display:none;">
+        <div class="thread-header">
+          <button class="btn-back" onclick="volverHilos()">← Volver</button>
+          <div class="thread-titulo-display" id="thread-titulo-display"></div>
+        </div>
+        <div class="thread-posts" id="thread-posts"></div>
+        <div class="foro-input-area">
+          <div class="foro-input-row">
+            <input type="text"  class="foro-input-nick" id="nick-thread" placeholder="Seudónimo" maxlength="20" />
+            <textarea           class="foro-input-msg"  id="msg-thread"  placeholder="Escribe tu respuesta..." rows="1"></textarea>
+            <button class="foro-send-btn" onclick="enviarRespuesta()">➤</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="vista-chat" style="display:none; flex:1; flex-direction:column;">
+        <div class="chat-live-mensajes" id="chat-mensajes"></div>
+        <div class="foro-input-area">
+          <div class="foro-input-row">
+            <input type="text"  class="foro-input-nick" id="nick-chat" placeholder="Seudónimo" maxlength="20" />
+            <textarea           class="foro-input-msg"  id="msg-chat"  placeholder="Escribe un mensaje..." rows="1"></textarea>
+            <button class="foro-send-btn" onclick="enviarChat()">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box">
+    <h3>Crear nuevo hilo</h3>
+    <div class="modal-field">
+      <label>Seudónimo (opcional)</label>
+      <input type="text" id="modal-nick" placeholder="Anónimo" maxlength="24" />
+    </div>
+    <div class="modal-field">
+      <label>Título del hilo *</label>
+      <input type="text" id="modal-titulo" placeholder="¿De qué quieres hablar?" maxlength="100" />
+    </div>
+    <div class="modal-field">
+      <label>Mensaje inicial *</label>
+      <textarea id="modal-msg" placeholder="Cuéntanos..."></textarea>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancelar" onclick="cerrarModal()">Cancelar</button>
+      <button class="btn-crear"    onclick="crearHilo()">Publicar hilo</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT PIPO -->
+<button class="chat-toggle" onclick="toggleChat()">
+  <img src="img/chatbot.png" alt="Pipo Logo" />
+</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-header-title"><img src="img/carapipo.png" alt="Pipo" /> Pipo, tu apoyo</div>
+    <button onclick="toggleChat()">✖</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="msg bot">Hola. ¿En qué puedo ayudarte o qué te gustaría conversar hoy?</div>
+  </div>
+  <div class="chat-input">
+    <input type="text" id="chatInput" placeholder="Escribe aquí..." onkeypress="handleEnter(event)" />
+    <button onclick="sendMsg()">Enviar</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-links">
+    <a href="index.html">Inicio</a>
+    <a href="quienes.html">El Equipo</a>
+    <a href="login.html">Acceso y Registro</a>
+    <a href="legal.html">Avisos Legales</a>
+    <a href="privacy.html">Privacidad</a>
+  </div>
+  <div style="margin-bottom:20px;color:var(--cafe-tostado);font-size:.95rem;text-align:center;">
+    Proyecto universitario para la concienciación sobre la salud mental juvenil.<br>
+    Contacto oficial: enmood7@gmail.com | Instagram: enmood_
+  </div>
+  <div class="footer-bottom" style="text-align:center;">© 2026 EnMood. Todos los derechos reservados.</div>
+</footer>
+
+<script src="js/hambur.js"></script>
+<script src="js/enmood-auth.js"></script>
+<script src="js/pipo.js"></script>
+<script>
+const SALAS = [
+  { id: 'ansiedad',   emoji: '', nombre: 'Ansiedad y estrés',   desc: 'Comparte lo que sientes, sin juicios' },
+  { id: 'depresion',  emoji: '', nombre: 'Tristeza y depresión', desc: 'Un espacio para desahogarte' },
+  { id: 'relaciones', emoji: '', nombre: 'Relaciones y social',  desc: 'Conexiones, vínculos y soledad' },
+  { id: 'general',    emoji: '', nombre: 'General',              desc: 'Cualquier tema que quieras compartir' },
+];
+let salaActual   = 'ansiedad';
+let modeActual   = 'hilos';
+let hiloActualId = null;
+
+function getHilos(sala)        { return JSON.parse(localStorage.getItem(`enmood_hilos_${sala}`) || '[]'); }
+function saveHilos(sala, data) { localStorage.setItem(`enmood_hilos_${sala}`, JSON.stringify(data)); }
+function getChat(sala)         { return JSON.parse(localStorage.getItem(`enmood_chat_${sala}`)  || '[]'); }
+function saveChat(sala, data)  { localStorage.setItem(`enmood_chat_${sala}`,  JSON.stringify(data)); }
+function tiempoRelativo(ts) {
+  const d = Date.now() - ts;
+  if (d < 60000)    return 'ahora mismo';
+  if (d < 3600000)  return Math.floor(d/60000) + ' min';
+  if (d < 86400000) return Math.floor(d/3600000) + ' h';
+  return Math.floor(d/86400000) + ' días';
+}
+function inicialAvatar(nick) { return (nick || 'A')[0].toUpperCase(); }
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function miNick() { return localStorage.getItem('enmood_nick') || ''; }
+
+function renderSidebar() {
+  const el = document.getElementById('sidebar-salas');
+  el.innerHTML = '';
+  SALAS.forEach(s => {
+    const hilos = getHilos(s.id);
+    const chat  = getChat(s.id);
+    const total = hilos.length + chat.length;
+    const div   = document.createElement('div');
+    div.className = 'sala-item' + (s.id === salaActual ? ' active' : '');
+    div.innerHTML = `
+      <span class="sala-emoji">${s.emoji}</span>
+      <div class="sala-info">
+        <div class="sala-nombre">${s.nombre}</div>
+        <div class="sala-count">${hilos.length} hilo${hilos.length!==1?'s':''}</div>
+      </div>
+      ${total > 0 ? `<span class="sala-badge">${total}</span>` : ''}
+    `;
+    div.onclick = () => cambiarSala(s.id);
+    el.appendChild(div);
+  });
+}
+
+function cambiarSala(id) {
+  salaActual = id; hiloActualId = null;
+  const s = SALAS.find(x => x.id === id);
+  document.getElementById('panel-emoji').textContent  = s.emoji;
+  document.getElementById('panel-nombre').textContent = s.nombre;
+  document.getElementById('panel-desc').textContent   = s.desc;
+  document.querySelectorAll('.foro-tab').forEach((t, i) => t.classList.toggle('active', SALAS[i].id === id));
+  renderSidebar();
+  setMode(modeActual);
+}
+function cambiarSalaTab(id) { cambiarSala(id); }
+
+function setMode(mode) {
+  modeActual = mode;
+  document.getElementById('btn-mode-hilos').classList.toggle('active', mode === 'hilos');
+  document.getElementById('btn-mode-chat').classList.toggle('active',  mode === 'chat');
+  const vHilos  = document.getElementById('vista-hilos');
+  const vThread = document.getElementById('vista-thread');
+  const vChat   = document.getElementById('vista-chat');
+  vHilos.style.display  = (mode === 'hilos' && !hiloActualId) ? 'flex' : 'none';
+  vHilos.style.flexDirection = 'column';
+  vThread.style.display = (mode === 'hilos' &&  hiloActualId) ? 'flex' : 'none';
+  vThread.style.flexDirection = 'column';
+  vChat.style.display   = mode === 'chat' ? 'flex' : 'none';
+  if (mode === 'hilos' && !hiloActualId) renderHilos();
+  if (mode === 'hilos' &&  hiloActualId) renderThread();
+  if (mode === 'chat')                   renderChat();
+}
+
+function renderHilos() {
+  const hilos = getHilos(salaActual);
+  const lista = document.getElementById('hilos-lista');
+  document.getElementById('hilos-count').textContent = hilos.length + ' hilo' + (hilos.length!==1?'s':'');
+  lista.innerHTML = '';
+  if (hilos.length === 0) {
+    lista.innerHTML = `<div class="hilos-empty"><div style="font-size:2.5rem">🌱</div><p>Aún no hay hilos. ¡Sé el primero en compartir!</p></div>`;
+    return;
+  }
+  [...hilos].reverse().forEach(h => {
+    const div = document.createElement('div');
+    div.className = 'hilo-item';
+    const respCount = h.posts ? h.posts.length - 1 : 0;
+    div.innerHTML = `
+      <div class="hilo-avatar">${inicialAvatar(h.autor)}</div>
+      <div class="hilo-body">
+        <div class="hilo-titulo">${escapeHtml(h.titulo)}</div>
+        <div class="hilo-meta">por <strong>${escapeHtml(h.autor)}</strong> · ${tiempoRelativo(h.ts)}</div>
+      </div>
+      <div class="hilo-stats">
+        <span class="hilo-resp-count">💬 ${respCount}</span>
+        <span class="hilo-tiempo">${tiempoRelativo(h.ultimoTs || h.ts)}</span>
+      </div>
+    `;
+    div.onclick = () => abrirHilo(h.id);
+    lista.appendChild(div);
+  });
+}
+
+function abrirHilo(id) {
+  hiloActualId = id;
+  const h = getHilos(salaActual).find(x => x.id === id);
+  if (!h) return;
+  document.getElementById('thread-titulo-display').textContent = h.titulo;
+  document.getElementById('vista-hilos').style.display  = 'none';
+  document.getElementById('vista-thread').style.display = 'flex';
+  document.getElementById('vista-thread').style.flexDirection = 'column';
+  renderThread();
+}
+
+function volverHilos() {
+  hiloActualId = null;
+  document.getElementById('vista-thread').style.display = 'none';
+  document.getElementById('vista-hilos').style.display  = 'flex';
+  document.getElementById('vista-hilos').style.flexDirection = 'column';
+  renderHilos();
+}
+
+function renderThread() {
+  const h = getHilos(salaActual).find(x => x.id === hiloActualId);
+  if (!h) return;
+  const cont = document.getElementById('thread-posts');
+  cont.innerHTML = '';
+  (h.posts || []).forEach((p, idx) => {
+    const esYo = miNick() && p.autor === miNick();
+    const div  = document.createElement('div');
+    div.className = 'post-item' + (esYo ? ' es-yo' : '');
+    div.innerHTML = `
+      <div class="post-avatar">${inicialAvatar(p.autor)}</div>
+      <div class="post-bubble">
+        <div class="post-autor">${escapeHtml(p.autor)}</div>
+        <div class="post-texto">${escapeHtml(p.texto)}</div>
+        <div class="post-tiempo">${tiempoRelativo(p.ts)}</div>
+        ${esYo ? `<button class="btn-borrar">🗑️ borrar</button>` : ''}
+      </div>
+    `;
+    if (esYo) {
+      div.querySelector('.btn-borrar').onclick = e => {
+        e.stopPropagation();
+        if (!confirm('¿Borrar este mensaje?')) return;
+        const hilos = getHilos(salaActual);
+        const hIdx  = hilos.findIndex(x => x.id === hiloActualId);
+        if (hIdx === -1) return;
+        hilos[hIdx].posts.splice(idx, 1);
+        if (hilos[hIdx].posts.length === 0) { hilos.splice(hIdx, 1); saveHilos(salaActual, hilos); volverHilos(); }
+        else { saveHilos(salaActual, hilos); renderThread(); }
+        renderSidebar();
+      };
+    }
+    cont.appendChild(div);
+  });
+  cont.scrollTop = cont.scrollHeight;
+}
+
+function enviarRespuesta() {
+  const nick = document.getElementById('nick-thread').value.trim() || 'Anónimo';
+  const msg  = document.getElementById('msg-thread').value.trim();
+  if (!msg) return;
+  localStorage.setItem('enmood_nick', nick);
+  const hilos = getHilos(salaActual);
+  const idx   = hilos.findIndex(x => x.id === hiloActualId);
+  if (idx === -1) return;
+  hilos[idx].posts.push({ autor: nick, texto: msg, ts: Date.now() });
+  hilos[idx].ultimoTs = Date.now();
+  saveHilos(salaActual, hilos);
+  document.getElementById('msg-thread').value = '';
+  renderThread(); renderSidebar();
+}
+
+function renderChat() {
+  const msgs = getChat(salaActual);
+  const cont = document.getElementById('chat-mensajes');
+  cont.innerHTML = '';
+  if (msgs.length === 0) {
+    cont.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--cafe-tostado);opacity:.45;"><div style="font-size:2rem">💬</div><p style="margin-top:8px;font-size:.92rem">Sin mensajes aún. ¡Empieza la conversación!</p></div>`;
+    return;
+  }
+  msgs.forEach((m, idx) => {
+    const propio = miNick() && m.autor === miNick();
+    const div    = document.createElement('div');
+    div.className = 'chat-msg' + (propio ? ' propio' : '');
+    div.innerHTML = `
+      <div class="chat-msg-avatar">${inicialAvatar(m.autor)}</div>
+      <div class="chat-msg-contenido">
+        ${!propio ? `<div class="chat-msg-autor">${escapeHtml(m.autor)}</div>` : ''}
+        <div class="chat-msg-burbuja">${escapeHtml(m.texto)}</div>
+        <div class="chat-msg-hora">${tiempoRelativo(m.ts)}</div>
+        ${propio ? `<button class="btn-borrar">🗑️ borrar</button>` : ''}
+      </div>
+    `;
+    if (propio) {
+      div.querySelector('.btn-borrar').onclick = e => {
+        e.stopPropagation();
+        if (!confirm('¿Borrar este mensaje?')) return;
+        const msgs2 = getChat(salaActual);
+        msgs2.splice(idx, 1);
+        saveChat(salaActual, msgs2);
+        renderChat(); renderSidebar();
+      };
+    }
+    cont.appendChild(div);
+  });
+  cont.scrollTop = cont.scrollHeight;
+}
+
+function enviarChat() {
+  const nick = document.getElementById('nick-chat').value.trim() || 'Anónimo';
+  const msg  = document.getElementById('msg-chat').value.trim();
+  if (!msg) return;
+  localStorage.setItem('enmood_nick', nick);
+  const msgs = getChat(salaActual);
+  msgs.push({ autor: nick, texto: msg, ts: Date.now() });
+  saveChat(salaActual, msgs);
+  document.getElementById('msg-chat').value = '';
+  renderChat(); renderSidebar();
+}
+
+function abrirModal()  { document.getElementById('modal-overlay').classList.add('show'); document.getElementById('modal-titulo').focus(); }
+function cerrarModal() {
+  document.getElementById('modal-overlay').classList.remove('show');
+  ['modal-titulo','modal-msg','modal-nick'].forEach(id => document.getElementById(id).value = '');
+}
+function crearHilo() {
+  const nick   = document.getElementById('modal-nick').value.trim() || 'Anónimo';
+  const titulo = document.getElementById('modal-titulo').value.trim();
+  const msg    = document.getElementById('modal-msg').value.trim();
+  if (!titulo || !msg) { alert('El título y el mensaje son obligatorios.'); return; }
+  localStorage.setItem('enmood_nick', nick);
+  const hilos = getHilos(salaActual);
+  const id    = 'h_' + Date.now();
+  hilos.push({ id, sala: salaActual, autor: nick, titulo, posts: [{ autor: nick, texto: msg, ts: Date.now() }], ts: Date.now(), ultimoTs: Date.now() });
+  saveHilos(salaActual, hilos);
+  cerrarModal(); renderHilos(); renderSidebar(); abrirHilo(id);
+}
+    function toggleChat() { document.getElementById("chatWindow").classList.toggle("show"); }
+    function handleEnter(e) { if (e.key === "Enter") sendMsg(); }
+    async function sendMsg() {
+      const input = document.getElementById("chatInput");
+      const txt = input.value.trim();
+      if (!txt) return;
+      const msgs = document.getElementById("chatMessages");
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg user">${txt}</div>`);
+      input.value = "";
+      msgs.scrollTop = msgs.scrollHeight;
+      msgs.insertAdjacentHTML("beforeend", `<div class="msg bot typing" id="typingMsg">Pipo está escribiendo...</div>`);
+      msgs.scrollTop = msgs.scrollHeight;
+      try {
+        const reply = await getGeminiReply(txt);
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">${reply}</div>`);
+      } catch (error) {
+        document.getElementById("typingMsg")?.remove();
+        msgs.insertAdjacentHTML("beforeend", `<div class="msg bot">Ups, ahora mismo no puedo responder.</div>`);
+      }
+      msgs.scrollTop = msgs.scrollHeight;
+    }
+
+document.getElementById('msg-thread').addEventListener('keydown', e => { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enviarRespuesta();} });
+document.getElementById('msg-chat').addEventListener('keydown',   e => { if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();enviarChat();}     });
+document.getElementById('modal-overlay').addEventListener('click', e => { if(e.target===document.getElementById('modal-overlay')) cerrarModal(); });
+
+window.addEventListener('load', () => {
+  // ✅ Protección: si no hay sesión activa, redirigir a login
+  const logged = localStorage.getItem("enmood_logged_in") === "true";
+  if (!logged) {
+    window.location.replace("login.html");
+    return;
+  }
+
+  const user = JSON.parse(localStorage.getItem('enmood_current_user') || 'null');
+  const btn  = document.getElementById('loginBtn');
+  if (user && btn) btn.innerText = 'Hola, ' + (user.username || user);
+
+  // Pre-rellenar nick con el username de sesión
+  const nick = (user && user.username) || localStorage.getItem('enmood_nick') || '';
+  if (nick) {
+    ['nick-thread','nick-chat','modal-nick'].forEach(id => document.getElementById(id).value = nick);
+    localStorage.setItem('enmood_nick', nick);
+  }
+
+  renderSidebar();
+  setMode('hilos');
+});
+</script>
+</body>
+</html>
